@@ -1,76 +1,104 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" role="img" aria-label="I'm Jakaria Tanim — Full-Stack Web Developer">
   <defs>
+    <clipPath id="typeClip">
+      <rect class="type-mask" x="0" y="52" width="560" height="30"/>
+    </clipPath>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pillClip">
+      <rect x="70" y="-4" width="290" height="50" rx="8" transform="rotate(-1 215 21)"/>
+    </clipPath>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
-      @keyframes rise {
-        from { opacity: 0; transform: translateY(10px); }
-        to   { opacity: 1; transform: translateY(0); }
+      @keyframes typeLoop {
+        0%   { width: 0px; }
+        50%  { width: 520px; }
+        85%  { width: 520px; }
+        96%  { width: 0px; }
+        100% { width: 0px; }
       }
-      @keyframes glow {
-        0%, 100% { stroke-opacity: 0.45; }
+      @keyframes floatY {
+        0%, 100% { transform: translateY(0px); }
+        50%      { transform: translateY(-4px); }
+      }
+      @keyframes glowBorder {
+        0%, 100% { stroke-opacity: 0.35; }
         50%      { stroke-opacity: 0.95; }
+      }
+      @keyframes sheenMove {
+        0%   { transform: translateX(-220px); }
+        45%  { transform: translateX(460px); }
+        100% { transform: translateX(460px); }
+      }
+      @keyframes pillPulse {
+        0%, 100% { opacity: 0.72; }
+        50%      { opacity: 1; }
       }
       @keyframes blink {
         0%, 49%  { opacity: 1; }
         50%, 100% { opacity: 0; }
       }
-      @keyframes badgeIn {
-        from { opacity: 0; transform: scale(0.92); }
-        to   { opacity: 1; transform: scale(1); }
-      }
-      .a1 { animation: rise 0.55s ease-out 0.05s both; }
-      .a2 { animation: rise 0.55s ease-out 0.18s both; }
-      .a3 { animation: rise 0.55s ease-out 0.30s both; }
-      .a4 { animation: rise 0.55s ease-out 0.42s both; }
-      .a5 { animation: rise 0.55s ease-out 0.52s both; }
-      .a6 { animation: rise 0.55s ease-out 0.62s both; }
-      .icon-box { animation: badgeIn 0.6s ease-out both, glow 3.2s ease-in-out 0.8s infinite; transform-origin: 70px 76px; }
-      .cur { animation: blink 1s step-end infinite; }
+      .type-mask { animation: typeLoop 7s steps(56, end) infinite; }
+      .sheen-bar { animation: sheenMove 4.5s ease-in-out infinite; }
+      .icon-box  { animation: floatY 3.4s ease-in-out infinite; }
+      .icon-rect { animation: glowBorder 2.6s ease-in-out infinite; }
+      .tag-float { animation: floatY 4.2s ease-in-out 0.6s infinite; }
+      .p1 { animation: pillPulse 3s ease-in-out 0.0s infinite; }
+      .p2 { animation: pillPulse 3s ease-in-out 0.9s infinite; }
+      .p3 { animation: pillPulse 3s ease-in-out 1.8s infinite; }
+      .cur { animation: blink 0.9s step-end infinite; }
+      .frame { animation: glowBorder 5s ease-in-out infinite; }
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="898.5" height="212.5" rx="16" fill="#141416" stroke="#2a2a2e" stroke-width="1.4"/>
+  <rect class="frame" x="0.75" y="0.75" width="898.5" height="212.5" rx="16" fill="#141416" stroke="#f59e0b" stroke-width="1.2"/>
 
-  <!-- Minimal animated code icon badge -->
+  <!-- Minimal floating & glowing code icon badge -->
   <g class="icon-box">
-    <rect x="38" y="44" width="64" height="64" rx="14" fill="#1c1c1f" stroke="#f59e0b" stroke-width="1.6"/>
+    <rect class="icon-rect" x="38" y="44" width="64" height="64" rx="14" fill="#1c1c1f" stroke="#f59e0b" stroke-width="1.6"/>
     <path d="M 59 66 L 50 76 L 59 86" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 81 66 L 90 76 L 81 86" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 74 62 L 66 90" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round"/>
   </g>
 
-  <!-- Title: I'm Jakaria Tanim -->
+  <!-- Title: I'm Jakaria Tanim (continuous sheen sweep on amber pill) -->
   <g transform="translate(126, 50)">
-    <g class="a1">
-      <text class="sans" x="0" y="34" fill="#f4f4f5" font-size="40" font-weight="800" letter-spacing="-0.8">I'm</text>
-      <rect x="70" y="-4" width="290" height="50" rx="8" fill="#f59e0b" transform="rotate(-1 215 21)"/>
-      <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
+    <text class="sans" x="0" y="34" fill="#f4f4f5" font-size="40" font-weight="800" letter-spacing="-0.8">I'm</text>
+    <rect x="70" y="-4" width="290" height="50" rx="8" fill="#f59e0b" transform="rotate(-1 215 21)"/>
+    <g clip-path="url(#pillClip)">
+      <rect class="sheen-bar" x="70" y="-10" width="90" height="64" fill="url(#sheen)"/>
     </g>
+    <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
 
-    <g class="a2">
-      <text class="sans" x="0" y="72" fill="#a1a1aa" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.<tspan class="cur" fill="#f59e0b">|</tspan></text>
+    <!-- Continuous looping typewriter subtitle -->
+    <g clip-path="url(#typeClip)">
+      <text class="sans" x="0" y="72" fill="#a1a1aa" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.</text>
     </g>
+    <text class="sans" x="524" y="72" fill="#f59e0b" font-size="16"><tspan class="cur">|</tspan></text>
 
-    <!-- Minimal staggered pills -->
+    <!-- Minimal pills with gentle staggered breathing -->
     <g transform="translate(0, 96)">
-      <g class="a3">
-        <rect x="0" y="0" width="194" height="28" rx="14" fill="#1c1c1f" stroke="#f59e0b" stroke-opacity="0.48"/>
+      <g class="p1">
+        <rect x="0" y="0" width="194" height="28" rx="14" fill="#1c1c1f" stroke="#f59e0b" stroke-opacity="0.55"/>
         <text class="mono" x="97" y="18" text-anchor="middle" fill="#fbbf24" font-size="11">Full-Stack Web Developer</text>
       </g>
-      <g class="a4">
+      <g class="p2">
         <rect x="204" y="0" width="132" height="28" rx="14" fill="#1c1c1f" stroke="#2a2a2e"/>
         <text class="mono" x="270" y="18" text-anchor="middle" fill="#a1a1aa" font-size="11">AI &amp; Automation</text>
       </g>
-      <g class="a5">
+      <g class="p3">
         <rect x="346" y="0" width="126" height="28" rx="14" fill="#1c1c1f" stroke="#2a2a2e"/>
         <text class="mono" x="409" y="18" text-anchor="middle" fill="#a1a1aa" font-size="11">Meta Marketing</text>
       </g>
     </g>
   </g>
 
-  <!-- Right subtle tag -->
-  <g class="a6" transform="translate(862, 54)" text-anchor="end">
-    <rect x="-152" y="-12" width="152" height="30" rx="7" fill="#2b1f09" stroke="#f59e0b" stroke-opacity="0.45" transform="rotate(2 -76 3)"/>
+  <!-- Right subtle floating tag -->
+  <g class="tag-float" transform="translate(862, 54)" text-anchor="end">
+    <rect x="-152" y="-12" width="152" height="30" rx="7" fill="#2b1f09" stroke="#f59e0b" stroke-opacity="0.55" transform="rotate(2 -76 3)"/>
     <text class="mono" x="-76" y="7" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700" transform="rotate(2 -76 3)">Bangladesh · UTC+6</text>
   </g>
 </svg>

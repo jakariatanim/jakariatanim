@@ -135,77 +135,105 @@ def build_hero() -> None:
     svg = f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" role="img" aria-label="I'm Jakaria Tanim — Full-Stack Web Developer">
   <defs>
+    <clipPath id="typeClip">
+      <rect class="type-mask" x="0" y="52" width="560" height="30"/>
+    </clipPath>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="pillClip">
+      <rect x="70" y="-4" width="290" height="50" rx="8" transform="rotate(-1 215 21)"/>
+    </clipPath>
     <style>
       .mono {{ font-family: {MONO}; }}
       .sans {{ font-family: {SANS}; }}
-      @keyframes rise {{
-        from {{ opacity: 0; transform: translateY(10px); }}
-        to   {{ opacity: 1; transform: translateY(0); }}
+      @keyframes typeLoop {{
+        0%   {{ width: 0px; }}
+        50%  {{ width: 520px; }}
+        85%  {{ width: 520px; }}
+        96%  {{ width: 0px; }}
+        100% {{ width: 0px; }}
       }}
-      @keyframes glow {{
-        0%, 100% {{ stroke-opacity: 0.45; }}
+      @keyframes floatY {{
+        0%, 100% {{ transform: translateY(0px); }}
+        50%      {{ transform: translateY(-4px); }}
+      }}
+      @keyframes glowBorder {{
+        0%, 100% {{ stroke-opacity: 0.35; }}
         50%      {{ stroke-opacity: 0.95; }}
+      }}
+      @keyframes sheenMove {{
+        0%   {{ transform: translateX(-220px); }}
+        45%  {{ transform: translateX(460px); }}
+        100% {{ transform: translateX(460px); }}
+      }}
+      @keyframes pillPulse {{
+        0%, 100% {{ opacity: 0.72; }}
+        50%      {{ opacity: 1; }}
       }}
       @keyframes blink {{
         0%, 49%  {{ opacity: 1; }}
         50%, 100% {{ opacity: 0; }}
       }}
-      @keyframes badgeIn {{
-        from {{ opacity: 0; transform: scale(0.92); }}
-        to   {{ opacity: 1; transform: scale(1); }}
-      }}
-      .a1 {{ animation: rise 0.55s ease-out 0.05s both; }}
-      .a2 {{ animation: rise 0.55s ease-out 0.18s both; }}
-      .a3 {{ animation: rise 0.55s ease-out 0.30s both; }}
-      .a4 {{ animation: rise 0.55s ease-out 0.42s both; }}
-      .a5 {{ animation: rise 0.55s ease-out 0.52s both; }}
-      .a6 {{ animation: rise 0.55s ease-out 0.62s both; }}
-      .icon-box {{ animation: badgeIn 0.6s ease-out both, glow 3.2s ease-in-out 0.8s infinite; transform-origin: 70px 76px; }}
-      .cur {{ animation: blink 1s step-end infinite; }}
+      .type-mask {{ animation: typeLoop 7s steps(56, end) infinite; }}
+      .sheen-bar {{ animation: sheenMove 4.5s ease-in-out infinite; }}
+      .icon-box  {{ animation: floatY 3.4s ease-in-out infinite; }}
+      .icon-rect {{ animation: glowBorder 2.6s ease-in-out infinite; }}
+      .tag-float {{ animation: floatY 4.2s ease-in-out 0.6s infinite; }}
+      .p1 {{ animation: pillPulse 3s ease-in-out 0.0s infinite; }}
+      .p2 {{ animation: pillPulse 3s ease-in-out 0.9s infinite; }}
+      .p3 {{ animation: pillPulse 3s ease-in-out 1.8s infinite; }}
+      .cur {{ animation: blink 0.9s step-end infinite; }}
+      .frame {{ animation: glowBorder 5s ease-in-out infinite; }}
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="898.5" height="212.5" rx="16" fill="{CARD}" stroke="{BORDER}" stroke-width="1.4"/>
+  <rect class="frame" x="0.75" y="0.75" width="898.5" height="212.5" rx="16" fill="{CARD}" stroke="{AMBER}" stroke-width="1.2"/>
 
-  <!-- Minimal animated code icon badge -->
+  <!-- Minimal floating & glowing code icon badge -->
   <g class="icon-box">
-    <rect x="38" y="44" width="64" height="64" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-width="1.6"/>
+    <rect class="icon-rect" x="38" y="44" width="64" height="64" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-width="1.6"/>
     <path d="M 59 66 L 50 76 L 59 86" fill="none" stroke="{AMBER}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 81 66 L 90 76 L 81 86" fill="none" stroke="{AMBER}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M 74 62 L 66 90" fill="none" stroke="{AMBER_LT}" stroke-width="2.8" stroke-linecap="round"/>
   </g>
 
-  <!-- Title: I'm Jakaria Tanim -->
+  <!-- Title: I'm Jakaria Tanim (continuous sheen sweep on amber pill) -->
   <g transform="translate(126, 50)">
-    <g class="a1">
-      <text class="sans" x="0" y="34" fill="{TEXT}" font-size="40" font-weight="800" letter-spacing="-0.8">I'm</text>
-      <rect x="70" y="-4" width="290" height="50" rx="8" fill="{AMBER}" transform="rotate(-1 215 21)"/>
-      <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
+    <text class="sans" x="0" y="34" fill="{TEXT}" font-size="40" font-weight="800" letter-spacing="-0.8">I'm</text>
+    <rect x="70" y="-4" width="290" height="50" rx="8" fill="{AMBER}" transform="rotate(-1 215 21)"/>
+    <g clip-path="url(#pillClip)">
+      <rect class="sheen-bar" x="70" y="-10" width="90" height="64" fill="url(#sheen)"/>
     </g>
+    <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
 
-    <g class="a2">
-      <text class="sans" x="0" y="72" fill="{SUB}" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.<tspan class="cur" fill="{AMBER}">|</tspan></text>
+    <!-- Continuous looping typewriter subtitle -->
+    <g clip-path="url(#typeClip)">
+      <text class="sans" x="0" y="72" fill="{SUB}" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.</text>
     </g>
+    <text class="sans" x="524" y="72" fill="{AMBER}" font-size="16"><tspan class="cur">|</tspan></text>
 
-    <!-- Minimal staggered pills -->
+    <!-- Minimal pills with gentle staggered breathing -->
     <g transform="translate(0, 96)">
-      <g class="a3">
-        <rect x="0" y="0" width="194" height="28" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.48"/>
+      <g class="p1">
+        <rect x="0" y="0" width="194" height="28" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.55"/>
         <text class="mono" x="97" y="18" text-anchor="middle" fill="{AMBER_LT}" font-size="11">Full-Stack Web Developer</text>
       </g>
-      <g class="a4">
+      <g class="p2">
         <rect x="204" y="0" width="132" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
         <text class="mono" x="270" y="18" text-anchor="middle" fill="{SUB}" font-size="11">AI &amp; Automation</text>
       </g>
-      <g class="a5">
+      <g class="p3">
         <rect x="346" y="0" width="126" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
         <text class="mono" x="409" y="18" text-anchor="middle" fill="{SUB}" font-size="11">Meta Marketing</text>
       </g>
     </g>
   </g>
 
-  <!-- Right subtle tag -->
-  <g class="a6" transform="translate(862, 54)" text-anchor="end">
-    <rect x="-152" y="-12" width="152" height="30" rx="7" fill="{AMBER_DIM}" stroke="{AMBER}" stroke-opacity="0.45" transform="rotate(2 -76 3)"/>
+  <!-- Right subtle floating tag -->
+  <g class="tag-float" transform="translate(862, 54)" text-anchor="end">
+    <rect x="-152" y="-12" width="152" height="30" rx="7" fill="{AMBER_DIM}" stroke="{AMBER}" stroke-opacity="0.55" transform="rotate(2 -76 3)"/>
     <text class="mono" x="-76" y="7" text-anchor="middle" fill="{AMBER_LT}" font-size="11" font-weight="700" transform="rotate(2 -76 3)">Bangladesh · UTC+6</text>
   </g>
 </svg>
@@ -223,11 +251,11 @@ def build_button(filename: str, label: str, sub: str, delay: float, primary: boo
     svg = f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" viewBox="0 0 {width} {h}" role="img" aria-label="{escape(label)}">
   <style>
-    @keyframes fadeUp {{
-      from {{ opacity: 0; transform: translateY(8px); }}
-      to   {{ opacity: 1; transform: translateY(0); }}
+    @keyframes breathe {{
+      0%, 100% {{ transform: translateY(0px); opacity: 0.92; }}
+      50%      {{ transform: translateY(-2px); opacity: 1; }}
     }}
-    .wrap {{ animation: fadeUp 0.45s ease-out {delay:.2f}s both; }}
+    .wrap {{ animation: breathe 3.2s ease-in-out {delay:.2f}s infinite; }}
   </style>
   <g class="wrap">
     <rect x="0.75" y="0.75" width="{width - 1.5}" height="{h - 1.5}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.3"/>
@@ -310,7 +338,7 @@ def build_stats(data: dict) -> None:
         m_lbl = datetime.strptime(ym + "-01", "%Y-%m-%d").strftime("%b")[0]
         delay = 0.08 + i * 0.05
         bars.append(
-            f'<g style="transform-box:fill-box;transform-origin:bottom;animation:growBar 0.7s cubic-bezier(0.22,1,0.36,1) {delay:.2f}s both;">'
+            f'<g style="transform-box:fill-box;transform-origin:bottom;animation:growBar 3.6s ease-in-out {delay:.2f}s infinite;">'
             f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="4" fill="{fill}"/>'
             f'</g>'
             f'<text class="mono" x="{bx + bw/2:.1f}" y="324" text-anchor="middle" fill="{MUTED}" font-size="9.5">{m_lbl}</text>'
@@ -321,18 +349,19 @@ def build_stats(data: dict) -> None:
   <style>
     .mono {{ font-family: {MONO}; }}
     .sans {{ font-family: {SANS}; }}
-    @keyframes rise {{
-      from {{ opacity: 0; transform: translateY(10px); }}
-      to   {{ opacity: 1; transform: translateY(0); }}
+    @keyframes cardGlow {{
+      0%, 100% {{ stroke-opacity: 0.45; }}
+      50%      {{ stroke-opacity: 1; }}
     }}
     @keyframes growBar {{
-      from {{ opacity: 0; transform: scaleY(0); }}
-      to   {{ opacity: 1; transform: scaleY(1); }}
+      0%, 100% {{ transform: scaleY(0.88); opacity: 0.85; }}
+      50%      {{ transform: scaleY(1); opacity: 1; }}
     }}
-    .c1 {{ animation: rise 0.5s ease-out 0.05s both; }}
-    .c2 {{ animation: rise 0.5s ease-out 0.15s both; }}
-    .c3 {{ animation: rise 0.5s ease-out 0.25s both; }}
-    .c4 {{ animation: rise 0.5s ease-out 0.30s both; }}
+    @keyframes spinSlow {{
+      from {{ transform: rotate(0deg); }}
+      to   {{ transform: rotate(360deg); }}
+    }}
+    .c2 rect, .c3 rect, .c4 rect {{ animation: cardGlow 4s ease-in-out infinite; }}
     {donut_css}
   </style>
 
@@ -416,9 +445,9 @@ def build_heatmap(data: dict) -> None:
 
     col_groups = []
     for col in sorted(cols):
-        delay = col * 0.025
+        delay = col * 0.09
         col_groups.append(
-            f'<g style="animation:cellIn 0.45s ease-out {delay:.3f}s both;">{"".join(cols[col])}</g>'
+            f'<g style="animation:cellWave 3.6s ease-in-out {delay:.3f}s infinite;">{"".join(cols[col])}</g>'
         )
 
     m_labels = "\n  ".join(f'<text class="mono" x="{x}" y="46" fill="{MUTED}" font-size="10.5">{m}</text>' for m, x in months.items())
@@ -428,9 +457,9 @@ def build_heatmap(data: dict) -> None:
   <style>
     .mono {{ font-family: {MONO}; }}
     .sans {{ font-family: {SANS}; }}
-    @keyframes cellIn {{
-      from {{ opacity: 0; }}
-      to   {{ opacity: 1; }}
+    @keyframes cellWave {{
+      0%, 100% {{ opacity: 0.72; }}
+      50%      {{ opacity: 1; }}
     }}
   </style>
   <rect x="0.75" y="0.75" width="898.5" height="312.5" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>

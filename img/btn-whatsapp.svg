@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="212" height="56" viewBox="0 0 212 56" role="img" aria-label="WhatsApp">
   <style>
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0px); opacity: 0.92; }
+      50%      { transform: translateY(-2px); opacity: 1; }
     }
-    .wrap { animation: fadeUp 0.45s ease-out 0.14s both; }
+    .wrap { animation: breathe 3.2s ease-in-out 0.14s infinite; }
   </style>
   <g class="wrap">
     <rect x="0.75" y="0.75" width="210.5" height="54.5" rx="10" fill="#141416" stroke="#2a2a2e" stroke-width="1.3"/>
