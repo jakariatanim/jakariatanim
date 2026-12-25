@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="232" viewBox="0 0 900 232" role="img" aria-label="Developer Terminal Overview">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .cursor { animation: blink 1s step-end infinite; }
+  </style>
+  <rect x="0.75" y="0.75" width="898.5" height="230.5" rx="14" fill="#141414" stroke="#2e2a24" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="898.5" height="33.25" rx="14" fill="#1c1c1e"/>
+  <rect x="0.75" y="20" width="898.5" height="14" fill="#1c1c1e"/>
+  <line x1="0" y1="34" x2="900" y2="34" stroke="#2e2a24" stroke-width="1"/>
+  <circle cx="20" cy="17" r="5.5" fill="#ff5f56"/>
+  <circle cx="38" cy="17" r="5.5" fill="#ffbd2e"/>
+  <circle cx="56" cy="17" r="5.5" fill="#27c93f"/>
+  <text class="mono" x="450" y="21" text-anchor="middle" fill="#78716c" font-size="11.5">jakariatanim@github — whoami</text>
+
+  <g transform="translate(28, 66)">
+    <text class="mono" x="0" y="0"><tspan fill="#f59e0b">➜</tspan> <tspan fill="#fbbf24">~</tspan> <tspan fill="#fafaf9">neofetch --developer</tspan></text>
+    <text class="mono" x="0" y="30" fill="#78716c">name       : <tspan fill="#fafaf9">Jakaria Tanim</tspan></text>
+    <text class="mono" x="0" y="54" fill="#78716c">role       : <tspan fill="#f59e0b">Full-Stack Web Developer</tspan></text>
+    <text class="mono" x="0" y="78" fill="#78716c">focus      : <tspan fill="#fbbf24">AI Workflows · Automation · Meta Ads</tspan></text>
+    <text class="mono" x="0" y="102" fill="#78716c">location   : <tspan fill="#fafaf9">Bangladesh (UTC+06:00)</tspan></text>
+    <text class="mono" x="0" y="126" fill="#78716c">contact    : <tspan fill="#fafaf9">jakaria.learn@gmail.com</tspan></text>
+    <text class="mono" x="0" y="150"><tspan fill="#f59e0b">➜</tspan> <tspan fill="#fbbf24">~</tspan> <tspan fill="#fafaf9">git status</tspan> <tspan class="cursor" fill="#f59e0b">▌</tspan></text>
+  </g>
+
+  <g transform="translate(586, 56)">
+    <rect width="286" height="150" rx="10" fill="#1c1c1e" stroke="#f59e0b" stroke-opacity="0.28"/>
+    <text class="mono" x="18" y="28" fill="#f59e0b" font-size="11" letter-spacing="0.8">RECENT PUBLIC REPOS</text>
+    <line x1="18" y1="38" x2="268" y2="38" stroke="#2e2a24"/>
+    <text class="mono" x="18" y="64" fill="#fafaf9">● bengal-brews</text><text class="mono" x="268" y="64" text-anchor="end" fill="#fbbf24" font-size="11">TypeScript</text><text class="mono" x="18" y="92" fill="#fafaf9">● Nexora</text><text class="mono" x="268" y="92" text-anchor="end" fill="#fbbf24" font-size="11">TypeScript</text><text class="mono" x="18" y="120" fill="#fafaf9">● Hasaan-Bazaar</text><text class="mono" x="268" y="120" text-anchor="end" fill="#fbbf24" font-size="11">JavaScript</text>
+  </g>
+</svg>
