@@ -141,9 +141,11 @@ def build_hero() -> None:
   </defs>
   <rect x="0.75" y="0.75" width="898.5" height="208.5" rx="16" fill="{CARD}" stroke="{BORDER}" stroke-width="1.4"/>
 
-  <!-- Minimal JT monogram badge -->
+  <!-- Minimal code icon badge -->
   <rect x="38" y="42" width="64" height="64" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.55" stroke-width="1.5"/>
-  <text class="sans" x="70" y="84" text-anchor="middle" fill="{AMBER}" font-size="28" font-weight="900" letter-spacing="-1">JT</text>
+  <path d="M 59 64 L 50 74 L 59 84" fill="none" stroke="{AMBER}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 81 64 L 90 74 L 81 84" fill="none" stroke="{AMBER}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 74 60 L 66 88" fill="none" stroke="{AMBER_LT}" stroke-width="2.8" stroke-linecap="round"/>
 
   <!-- Title: I'm Jakaria Tanim -->
   <g transform="translate(126, 48)">
@@ -151,18 +153,18 @@ def build_hero() -> None:
     <rect x="70" y="-4" width="290" height="50" rx="8" fill="{AMBER}" transform="rotate(-1 215 21)"/>
     <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
 
-    <text class="sans" x="0" y="72" fill="{SUB}" font-size="16">Full-Stack Web Developer · AI Workflows, Automation &amp; Meta Marketing</text>
+    <text class="sans" x="0" y="72" fill="{SUB}" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.</text>
 
     <!-- Minimal pills -->
     <g transform="translate(0, 96)">
-      <rect x="0" y="0" width="122" height="28" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.45"/>
-      <text class="mono" x="61" y="18" text-anchor="middle" fill="{AMBER_LT}" font-size="11">full-stack dev</text>
+      <rect x="0" y="0" width="194" height="28" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.45"/>
+      <text class="mono" x="97" y="18" text-anchor="middle" fill="{AMBER_LT}" font-size="11">Full-Stack Web Developer</text>
 
-      <rect x="132" y="0" width="128" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
-      <text class="mono" x="196" y="18" text-anchor="middle" fill="{SUB}" font-size="11">ai &amp; automation</text>
+      <rect x="204" y="0" width="132" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
+      <text class="mono" x="270" y="18" text-anchor="middle" fill="{SUB}" font-size="11">AI &amp; Automation</text>
 
-      <rect x="270" y="0" width="124" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
-      <text class="mono" x="332" y="18" text-anchor="middle" fill="{SUB}" font-size="11">meta marketing</text>
+      <rect x="346" y="0" width="126" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
+      <text class="mono" x="409" y="18" text-anchor="middle" fill="{SUB}" font-size="11">Meta Marketing</text>
     </g>
   </g>
 
