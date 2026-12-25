@@ -319,7 +319,7 @@ def build_tech_stack() -> None:
     rows = [
         ("Full-Stack Web", ["TypeScript", "JavaScript", "React", "Next.js", "HTML/CSS", "Tailwind", "Node.js", "Python", "REST APIs"]),
         ("DB & Payments", ["PostgreSQL", "MongoDB", "SQLite", "Prisma", "Supabase", "Firebase", "bKash", "SSLCommerz", "Stripe"]),
-        ("AI & Automation", ["Google Antigravity", "Gemini", "Claude", "ChatGPT", "Playwright", "FFmpeg", "Sheets API", "Bots"]),
+        ("AI & Automation", ["Claude", "Google Antigravity", "Gemini", "ChatGPT", "Playwright", "FFmpeg", "Sheets API", "Bots"]),
         ("Meta & Cloud", ["Meta Ads Manager", "Meta Pixel", "CAPI", "Graph API", "Cloudflare Workers", "D1", "Vercel", "Docker"]),
     ]
     body = []
@@ -622,8 +622,7 @@ def build_project_card(filename: str, name: str, desc: str, lang: str, tag: str,
     <g clip-path="url(#cardClip)">
       <rect class="sweep" x="0" y="4" width="140" height="124" fill="url(#sweep)"/>
     </g>
-    <circle class="dot" cx="28" cy="37" r="5" fill="{AMBER}"/>
-    <text x="42" y="42" font-family="{MONO}" font-size="15.5" font-weight="700" fill="{TEXT}">{escape(name)}</text>
+    <text x="22" y="42" font-family="{MONO}" font-size="16" font-weight="700" fill="{TEXT}">{escape(name)}</text>
     <text x="22" y="71" font-family="{SANS}" font-size="13" fill="{SUB}">{escape(desc)}</text>
     <rect x="22" y="89" width="{pill_w:.0f}" height="22" rx="11" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.4"/>
     <text x="{22 + pill_w/2:.1f}" y="104" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{AMBER_LT}">{escape(lang)}</text>

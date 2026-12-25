@@ -22,12 +22,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jakariatanim/bengal-brews" target="_blank" rel="noopener noreferrer"><img src="img/proj-bengal.svg?v=9" width="49%" alt="bengal-brews" /></a>
-  <a href="https://github.com/jakariatanim/Nexora" target="_blank" rel="noopener noreferrer"><img src="img/proj-nexora.svg?v=9" width="49%" alt="Nexora" /></a>
+  <a href="https://github.com/jakariatanim/bengal-brews" target="_blank" rel="noopener noreferrer"><img src="img/proj-bengal.svg?v=10" width="49%" alt="bengal-brews" /></a>
+  <a href="https://github.com/jakariatanim/Nexora" target="_blank" rel="noopener noreferrer"><img src="img/proj-nexora.svg?v=10" width="49%" alt="Nexora" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/jakariatanim/Hasaan-Bazaar" target="_blank" rel="noopener noreferrer"><img src="img/proj-hasaan.svg?v=9" width="49%" alt="Hasaan-Bazaar" /></a>
-  <a href="https://github.com/jakariatanim/jakariatanim" target="_blank" rel="noopener noreferrer"><img src="img/proj-profile.svg?v=9" width="49%" alt="jakariatanim" /></a>
+  <a href="https://github.com/jakariatanim/Hasaan-Bazaar" target="_blank" rel="noopener noreferrer"><img src="img/proj-hasaan.svg?v=10" width="49%" alt="Hasaan-Bazaar" /></a>
+  <a href="https://github.com/jakariatanim/jakariatanim" target="_blank" rel="noopener noreferrer"><img src="img/proj-profile.svg?v=10" width="49%" alt="jakariatanim" /></a>
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@
 </p>
 
 <p align="center">
-  <img src="img/tech-stack.svg?v=9" width="100%" alt="Tech Stack Breakdown" />
+  <img src="img/tech-stack.svg?v=10" width="100%" alt="Tech Stack Breakdown" />
 </p>
 
 <p align="center">
