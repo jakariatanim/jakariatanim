@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="img/hero.svg" width="100%" alt="I'm Jakaria Tanim — Full-Stack Web Developer" />
+  <img src="img/hero.svg?v=3" width="100%" alt="I'm Jakaria Tanim — Full-Stack Web Developer" />
 </p>
 
 <p align="center">
