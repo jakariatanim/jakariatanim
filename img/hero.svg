@@ -1,41 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-label="I'm Jakaria Tanim — Full-Stack Web Developer">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" role="img" aria-label="I'm Jakaria Tanim — Full-Stack Web Developer">
   <defs>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(10px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes glow {
+        0%, 100% { stroke-opacity: 0.45; }
+        50%      { stroke-opacity: 0.95; }
+      }
+      @keyframes blink {
+        0%, 49%  { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes badgeIn {
+        from { opacity: 0; transform: scale(0.92); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      .a1 { animation: rise 0.55s ease-out 0.05s both; }
+      .a2 { animation: rise 0.55s ease-out 0.18s both; }
+      .a3 { animation: rise 0.55s ease-out 0.30s both; }
+      .a4 { animation: rise 0.55s ease-out 0.42s both; }
+      .a5 { animation: rise 0.55s ease-out 0.52s both; }
+      .a6 { animation: rise 0.55s ease-out 0.62s both; }
+      .icon-box { animation: badgeIn 0.6s ease-out both, glow 3.2s ease-in-out 0.8s infinite; transform-origin: 70px 76px; }
+      .cur { animation: blink 1s step-end infinite; }
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="898.5" height="208.5" rx="16" fill="#141416" stroke="#2a2a2e" stroke-width="1.4"/>
+  <rect x="0.75" y="0.75" width="898.5" height="212.5" rx="16" fill="#141416" stroke="#2a2a2e" stroke-width="1.4"/>
 
-  <!-- Minimal code icon badge -->
-  <rect x="38" y="42" width="64" height="64" rx="14" fill="#1c1c1f" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.5"/>
-  <path d="M 59 64 L 50 74 L 59 84" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 81 64 L 90 74 L 81 84" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 74 60 L 66 88" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Minimal animated code icon badge -->
+  <g class="icon-box">
+    <rect x="38" y="44" width="64" height="64" rx="14" fill="#1c1c1f" stroke="#f59e0b" stroke-width="1.6"/>
+    <path d="M 59 66 L 50 76 L 59 86" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 81 66 L 90 76 L 81 86" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 74 62 L 66 90" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
 
   <!-- Title: I'm Jakaria Tanim -->
-  <g transform="translate(126, 48)">
-    <text class="sans" x="0" y="34" fill="#f4f4f5" font-size="40" font-weight="800" letter-spacing="-0.8">I'm</text>
-    <rect x="70" y="-4" width="290" height="50" rx="8" fill="#f59e0b" transform="rotate(-1 215 21)"/>
-    <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
+  <g transform="translate(126, 50)">
+    <g class="a1">
+      <text class="sans" x="0" y="34" fill="#f4f4f5" font-size="40" font-weight="800" letter-spacing="-0.8">I'm</text>
+      <rect x="70" y="-4" width="290" height="50" rx="8" fill="#f59e0b" transform="rotate(-1 215 21)"/>
+      <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
+    </g>
 
-    <text class="sans" x="0" y="72" fill="#a1a1aa" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.</text>
+    <g class="a2">
+      <text class="sans" x="0" y="72" fill="#a1a1aa" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.<tspan class="cur" fill="#f59e0b">|</tspan></text>
+    </g>
 
-    <!-- Minimal pills -->
+    <!-- Minimal staggered pills -->
     <g transform="translate(0, 96)">
-      <rect x="0" y="0" width="194" height="28" rx="14" fill="#1c1c1f" stroke="#f59e0b" stroke-opacity="0.45"/>
-      <text class="mono" x="97" y="18" text-anchor="middle" fill="#fbbf24" font-size="11">Full-Stack Web Developer</text>
-
-      <rect x="204" y="0" width="132" height="28" rx="14" fill="#1c1c1f" stroke="#2a2a2e"/>
-      <text class="mono" x="270" y="18" text-anchor="middle" fill="#a1a1aa" font-size="11">AI &amp; Automation</text>
-
-      <rect x="346" y="0" width="126" height="28" rx="14" fill="#1c1c1f" stroke="#2a2a2e"/>
-      <text class="mono" x="409" y="18" text-anchor="middle" fill="#a1a1aa" font-size="11">Meta Marketing</text>
+      <g class="a3">
+        <rect x="0" y="0" width="194" height="28" rx="14" fill="#1c1c1f" stroke="#f59e0b" stroke-opacity="0.48"/>
+        <text class="mono" x="97" y="18" text-anchor="middle" fill="#fbbf24" font-size="11">Full-Stack Web Developer</text>
+      </g>
+      <g class="a4">
+        <rect x="204" y="0" width="132" height="28" rx="14" fill="#1c1c1f" stroke="#2a2a2e"/>
+        <text class="mono" x="270" y="18" text-anchor="middle" fill="#a1a1aa" font-size="11">AI &amp; Automation</text>
+      </g>
+      <g class="a5">
+        <rect x="346" y="0" width="126" height="28" rx="14" fill="#1c1c1f" stroke="#2a2a2e"/>
+        <text class="mono" x="409" y="18" text-anchor="middle" fill="#a1a1aa" font-size="11">Meta Marketing</text>
+      </g>
     </g>
   </g>
 
-  <!-- Right subtle tag (iberezh style) -->
-  <g transform="translate(862, 52)" text-anchor="end">
+  <!-- Right subtle tag -->
+  <g class="a6" transform="translate(862, 54)" text-anchor="end">
     <rect x="-152" y="-12" width="152" height="30" rx="7" fill="#2b1f09" stroke="#f59e0b" stroke-opacity="0.45" transform="rotate(2 -76 3)"/>
     <text class="mono" x="-76" y="7" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700" transform="rotate(2 -76 3)">Bangladesh · UTC+6</text>
   </g>

@@ -1,7 +1,8 @@
-"""Generate V3 minimal, cohesive Graphite Amber GitHub Profile SVGs.
+"""Generate V4 minimal, smoothly animated Graphite Amber GitHub Profile SVGs.
 
-Focus: clean, high-contrast typography and generous breathing room —
-inspired by iberezh's restraint without neon borders, sparkles, or clutter.
+Keeps V3's calm Graphite Amber restraint while adding tasteful pure-SVG CSS
+@keyframes animations (slide/fade reveals, blinking cursor, drawing donut
+ring, growing monthly bars, heatmap wave, and smooth layered wave footer).
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ ROOT = Path(__file__).parent
 IMG_DIR = ROOT / "img"
 IMG_DIR.mkdir(parents=True, exist_ok=True)
 
-# Strict Graphite Amber monochrome + single accent palette
+# Strict Graphite Amber palette
 CARD = "#141416"
 CARD2 = "#1c1c1f"
 BORDER = "#2a2a2e"
@@ -40,7 +41,7 @@ SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif"
 
 def _request(url: str, data: dict | None = None) -> dict | list:
     headers = {
-        "User-Agent": f"{USERNAME}-profile-v3",
+        "User-Agent": f"{USERNAME}-profile-v4",
         "Accept": "application/vnd.github+json",
     }
     if TOKEN:
@@ -132,44 +133,78 @@ def write_svg(name: str, content: str) -> None:
 
 def build_hero() -> None:
     svg = f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-label="I'm Jakaria Tanim — Full-Stack Web Developer">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" role="img" aria-label="I'm Jakaria Tanim — Full-Stack Web Developer">
   <defs>
     <style>
       .mono {{ font-family: {MONO}; }}
       .sans {{ font-family: {SANS}; }}
+      @keyframes rise {{
+        from {{ opacity: 0; transform: translateY(10px); }}
+        to   {{ opacity: 1; transform: translateY(0); }}
+      }}
+      @keyframes glow {{
+        0%, 100% {{ stroke-opacity: 0.45; }}
+        50%      {{ stroke-opacity: 0.95; }}
+      }}
+      @keyframes blink {{
+        0%, 49%  {{ opacity: 1; }}
+        50%, 100% {{ opacity: 0; }}
+      }}
+      @keyframes badgeIn {{
+        from {{ opacity: 0; transform: scale(0.92); }}
+        to   {{ opacity: 1; transform: scale(1); }}
+      }}
+      .a1 {{ animation: rise 0.55s ease-out 0.05s both; }}
+      .a2 {{ animation: rise 0.55s ease-out 0.18s both; }}
+      .a3 {{ animation: rise 0.55s ease-out 0.30s both; }}
+      .a4 {{ animation: rise 0.55s ease-out 0.42s both; }}
+      .a5 {{ animation: rise 0.55s ease-out 0.52s both; }}
+      .a6 {{ animation: rise 0.55s ease-out 0.62s both; }}
+      .icon-box {{ animation: badgeIn 0.6s ease-out both, glow 3.2s ease-in-out 0.8s infinite; transform-origin: 70px 76px; }}
+      .cur {{ animation: blink 1s step-end infinite; }}
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="898.5" height="208.5" rx="16" fill="{CARD}" stroke="{BORDER}" stroke-width="1.4"/>
+  <rect x="0.75" y="0.75" width="898.5" height="212.5" rx="16" fill="{CARD}" stroke="{BORDER}" stroke-width="1.4"/>
 
-  <!-- Minimal code icon badge -->
-  <rect x="38" y="42" width="64" height="64" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.55" stroke-width="1.5"/>
-  <path d="M 59 64 L 50 74 L 59 84" fill="none" stroke="{AMBER}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 81 64 L 90 74 L 81 84" fill="none" stroke="{AMBER}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 74 60 L 66 88" fill="none" stroke="{AMBER_LT}" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Minimal animated code icon badge -->
+  <g class="icon-box">
+    <rect x="38" y="44" width="64" height="64" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-width="1.6"/>
+    <path d="M 59 66 L 50 76 L 59 86" fill="none" stroke="{AMBER}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 81 66 L 90 76 L 81 86" fill="none" stroke="{AMBER}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 74 62 L 66 90" fill="none" stroke="{AMBER_LT}" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
 
   <!-- Title: I'm Jakaria Tanim -->
-  <g transform="translate(126, 48)">
-    <text class="sans" x="0" y="34" fill="{TEXT}" font-size="40" font-weight="800" letter-spacing="-0.8">I'm</text>
-    <rect x="70" y="-4" width="290" height="50" rx="8" fill="{AMBER}" transform="rotate(-1 215 21)"/>
-    <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
+  <g transform="translate(126, 50)">
+    <g class="a1">
+      <text class="sans" x="0" y="34" fill="{TEXT}" font-size="40" font-weight="800" letter-spacing="-0.8">I'm</text>
+      <rect x="70" y="-4" width="290" height="50" rx="8" fill="{AMBER}" transform="rotate(-1 215 21)"/>
+      <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
+    </g>
 
-    <text class="sans" x="0" y="72" fill="{SUB}" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.</text>
+    <g class="a2">
+      <text class="sans" x="0" y="72" fill="{SUB}" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.<tspan class="cur" fill="{AMBER}">|</tspan></text>
+    </g>
 
-    <!-- Minimal pills -->
+    <!-- Minimal staggered pills -->
     <g transform="translate(0, 96)">
-      <rect x="0" y="0" width="194" height="28" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.45"/>
-      <text class="mono" x="97" y="18" text-anchor="middle" fill="{AMBER_LT}" font-size="11">Full-Stack Web Developer</text>
-
-      <rect x="204" y="0" width="132" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
-      <text class="mono" x="270" y="18" text-anchor="middle" fill="{SUB}" font-size="11">AI &amp; Automation</text>
-
-      <rect x="346" y="0" width="126" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
-      <text class="mono" x="409" y="18" text-anchor="middle" fill="{SUB}" font-size="11">Meta Marketing</text>
+      <g class="a3">
+        <rect x="0" y="0" width="194" height="28" rx="14" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.48"/>
+        <text class="mono" x="97" y="18" text-anchor="middle" fill="{AMBER_LT}" font-size="11">Full-Stack Web Developer</text>
+      </g>
+      <g class="a4">
+        <rect x="204" y="0" width="132" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
+        <text class="mono" x="270" y="18" text-anchor="middle" fill="{SUB}" font-size="11">AI &amp; Automation</text>
+      </g>
+      <g class="a5">
+        <rect x="346" y="0" width="126" height="28" rx="14" fill="{CARD2}" stroke="{BORDER}"/>
+        <text class="mono" x="409" y="18" text-anchor="middle" fill="{SUB}" font-size="11">Meta Marketing</text>
+      </g>
     </g>
   </g>
 
-  <!-- Right subtle tag (iberezh style) -->
-  <g transform="translate(862, 52)" text-anchor="end">
+  <!-- Right subtle tag -->
+  <g class="a6" transform="translate(862, 54)" text-anchor="end">
     <rect x="-152" y="-12" width="152" height="30" rx="7" fill="{AMBER_DIM}" stroke="{AMBER}" stroke-opacity="0.45" transform="rotate(2 -76 3)"/>
     <text class="mono" x="-76" y="7" text-anchor="middle" fill="{AMBER_LT}" font-size="11" font-weight="700" transform="rotate(2 -76 3)">Bangladesh · UTC+6</text>
   </g>
@@ -178,44 +213,55 @@ def build_hero() -> None:
     write_svg("hero.svg", svg)
 
 
-def build_button(filename: str, label: str, sub: str = "", primary: bool = False) -> None:
+def build_button(filename: str, label: str, sub: str, delay: float, primary: bool = False) -> None:
     fill = AMBER if primary else CARD
     stroke = AMBER if primary else BORDER
     tcol = "#111111" if primary else TEXT
     scol = "#291a03" if primary else MUTED
     width = 212
-    content = (
-        f'<text x="{width/2}" y="26" text-anchor="middle" font-family="{SANS}" font-size="14" font-weight="700" fill="{tcol}">{escape(label)}</text>'
-        if not sub
-        else f'<text x="20" y="25" font-family="{SANS}" font-size="13.5" font-weight="700" fill="{tcol}">{escape(label)}</text>'
-        f'<text x="20" y="42" font-family="{MONO}" font-size="10.5" fill="{scol}">{escape(sub)}</text>'
-    )
-    h = 44 if not sub else 56
+    h = 56
     svg = f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" viewBox="0 0 {width} {h}" role="img" aria-label="{escape(label)}">
-  <rect x="0.75" y="0.75" width="{width - 1.5}" height="{h - 1.5}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.3"/>
-  {content}
+  <style>
+    @keyframes fadeUp {{
+      from {{ opacity: 0; transform: translateY(8px); }}
+      to   {{ opacity: 1; transform: translateY(0); }}
+    }}
+    .wrap {{ animation: fadeUp 0.45s ease-out {delay:.2f}s both; }}
+  </style>
+  <g class="wrap">
+    <rect x="0.75" y="0.75" width="{width - 1.5}" height="{h - 1.5}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.3"/>
+    <text x="20" y="25" font-family="{SANS}" font-size="13.5" font-weight="700" fill="{tcol}">{escape(label)}</text>
+    <text x="20" y="42" font-family="{MONO}" font-size="10.5" fill="{scol}">{escape(sub)}</text>
+  </g>
 </svg>
 """
     write_svg(filename, svg)
 
 
-def _donut(cx: float, cy: float, r: float, items: list[tuple[str, int]], center: str, label: str) -> str:
+def _donut(cx: float, cy: float, r: float, items: list[tuple[str, int]], center: str, label: str) -> tuple[str, str]:
     total = sum(v for _, v in items) or 1
     circ = 2 * math.pi * r
     off = 0.0
+    css = []
     out = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{CARD2}" stroke-width="14"/>']
     for i, (_, val) in enumerate(items):
         dash = circ * (val / total)
+        gap = circ - dash
+        cls = f"d{i}"
+        css.append(
+            f"@keyframes draw{i} {{ from {{ stroke-dasharray: 0 {circ:.2f}; }} to {{ stroke-dasharray: {dash:.2f} {gap:.2f}; }} }}"
+            f" .{cls} {{ animation: draw{i} 0.9s cubic-bezier(0.22,1,0.36,1) {0.15 + i * 0.12:.2f}s both; }}"
+        )
         out.append(
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{LANG_COLORS[i % len(LANG_COLORS)]}" '
-            f'stroke-width="14" stroke-dasharray="{dash:.2f} {circ - dash:.2f}" '
+            f'<circle class="{cls}" cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{LANG_COLORS[i % len(LANG_COLORS)]}" '
+            f'stroke-width="14" stroke-dasharray="{dash:.2f} {gap:.2f}" '
             f'stroke-dashoffset="{-off:.2f}" transform="rotate(-90 {cx} {cy})"/>'
         )
         off += dash
     out.append(f'<text class="sans" x="{cx}" y="{cy + 4}" text-anchor="middle" fill="{TEXT}" font-size="18" font-weight="800">{escape(center)}</text>')
     out.append(f'<text class="mono" x="{cx}" y="{cy + 19}" text-anchor="middle" fill="{MUTED}" font-size="9.5">{escape(label)}</text>')
-    return "\n  ".join(out)
+    return "\n  ".join(out), "\n    ".join(css)
 
 
 def build_stats(data: dict) -> None:
@@ -239,6 +285,8 @@ def build_stats(data: dict) -> None:
     tot_b = sum(v for _, v in top_bytes) or 1
     tot_kb = max(1, round(tot_b / 1024))
 
+    donut_svg, donut_css = _donut(88, 272, 42, top_bytes, f"{tot_kb}K", "bytes")
+
     legend = []
     for i, (name, val) in enumerate(top_bytes):
         y = 248 + i * 24
@@ -260,8 +308,11 @@ def build_stats(data: dict) -> None:
         is_peak = ym == best_ym and val > 0
         fill = AMBER if is_peak else "#2e2e33"
         m_lbl = datetime.strptime(ym + "-01", "%Y-%m-%d").strftime("%b")[0]
+        delay = 0.08 + i * 0.05
         bars.append(
+            f'<g style="transform-box:fill-box;transform-origin:bottom;animation:growBar 0.7s cubic-bezier(0.22,1,0.36,1) {delay:.2f}s both;">'
             f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="4" fill="{fill}"/>'
+            f'</g>'
             f'<text class="mono" x="{bx + bw/2:.1f}" y="324" text-anchor="middle" fill="{MUTED}" font-size="9.5">{m_lbl}</text>'
         )
 
@@ -270,36 +321,55 @@ def build_stats(data: dict) -> None:
   <style>
     .mono {{ font-family: {MONO}; }}
     .sans {{ font-family: {SANS}; }}
+    @keyframes rise {{
+      from {{ opacity: 0; transform: translateY(10px); }}
+      to   {{ opacity: 1; transform: translateY(0); }}
+    }}
+    @keyframes growBar {{
+      from {{ opacity: 0; transform: scaleY(0); }}
+      to   {{ opacity: 1; transform: scaleY(1); }}
+    }}
+    .c1 {{ animation: rise 0.5s ease-out 0.05s both; }}
+    .c2 {{ animation: rise 0.5s ease-out 0.15s both; }}
+    .c3 {{ animation: rise 0.5s ease-out 0.25s both; }}
+    .c4 {{ animation: rise 0.5s ease-out 0.30s both; }}
+    {donut_css}
   </style>
 
   <text class="sans" x="2" y="22" fill="{TEXT}" font-size="18" font-weight="800">On GitHub</text>
   <text class="mono" x="898" y="20" text-anchor="end" fill="{MUTED}" font-size="11">updated daily · {updated}</text>
 
-  <!-- Row 1: 3 clean bento cards (iberezh style) -->
-  <rect x="0" y="34" width="290" height="122" rx="14" fill="{AMBER}"/>
-  <text class="sans" x="24" y="88" fill="#111111" font-size="46" font-weight="900">{total}</text>
-  <text class="mono" x="24" y="116" fill="#291a03" font-size="11.5" font-weight="700">contributions in the</text>
-  <text class="mono" x="24" y="132" fill="#291a03" font-size="11.5" font-weight="700">last 12 months</text>
+  <g class="c1">
+    <rect x="0" y="34" width="290" height="122" rx="14" fill="{AMBER}"/>
+    <text class="sans" x="24" y="88" fill="#111111" font-size="46" font-weight="900">{total}</text>
+    <text class="mono" x="24" y="116" fill="#291a03" font-size="11.5" font-weight="700">contributions in the</text>
+    <text class="mono" x="24" y="132" fill="#291a03" font-size="11.5" font-weight="700">last 12 months</text>
+  </g>
 
-  <rect x="305" y="34" width="290" height="122" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
-  <text class="sans" x="329" y="88" fill="{TEXT}" font-size="42" font-weight="800">{best_val}</text>
-  <text class="mono" x="329" y="116" fill="{SUB}" font-size="11.5">most active month</text>
-  <text class="mono" x="329" y="132" fill="{AMBER_LT}" font-size="11.5">{escape(best_lbl)}</text>
+  <g class="c2">
+    <rect x="305" y="34" width="290" height="122" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
+    <text class="sans" x="329" y="88" fill="{TEXT}" font-size="42" font-weight="800">{best_val}</text>
+    <text class="mono" x="329" y="116" fill="{SUB}" font-size="11.5">most active month</text>
+    <text class="mono" x="329" y="132" fill="{AMBER_LT}" font-size="11.5">{escape(best_lbl)}</text>
+  </g>
 
-  <rect x="610" y="34" width="290" height="122" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
-  <text class="sans" x="634" y="88" fill="{TEXT}" font-size="42" font-weight="800">{len(repos):02d}</text>
-  <text class="mono" x="634" y="116" fill="{SUB}" font-size="11.5">public projects</text>
-  <text class="mono" x="634" y="132" fill="{MUTED}" font-size="11">peak day: {max_day[1]} ({escape(max_day[0])})</text>
+  <g class="c3">
+    <rect x="610" y="34" width="290" height="122" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
+    <text class="sans" x="634" y="88" fill="{TEXT}" font-size="42" font-weight="800">{len(repos):02d}</text>
+    <text class="mono" x="634" y="116" fill="{SUB}" font-size="11.5">public projects</text>
+    <text class="mono" x="634" y="132" fill="{MUTED}" font-size="11">peak day: {max_day[1]} ({escape(max_day[0])})</text>
+  </g>
 
-  <!-- Row 2: Languages Donut + 12-Month Bars side by side -->
-  <rect x="0" y="174" width="374" height="168" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
-  <text class="sans" x="22" y="202" fill="{TEXT}" font-size="13.5" font-weight="700">Top Languages</text>
-  {_donut(88, 272, 42, top_bytes, f"{tot_kb}K", "bytes")}
-  {''.join(legend)}
+  <g class="c4">
+    <rect x="0" y="174" width="374" height="168" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
+    <text class="sans" x="22" y="202" fill="{TEXT}" font-size="13.5" font-weight="700">Top Languages</text>
+    {donut_svg}
+    {''.join(legend)}
 
-  <rect x="390" y="174" width="510" height="168" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
-  <text class="sans" x="414" y="202" fill="{TEXT}" font-size="13.5" font-weight="700">Monthly Activity · Peak <tspan fill="{AMBER_LT}">{best_val}</tspan> ({escape(best_lbl)})</text>
-  {''.join(bars)}
+    <rect x="390" y="174" width="510" height="168" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
+    <text class="sans" x="414" y="202" fill="{TEXT}" font-size="13.5" font-weight="700">Monthly Activity · Peak <tspan fill="{AMBER_LT}">{best_val}</tspan> ({escape(best_lbl)})</text>
+    {''.join(bars)}
+  </g>
 </svg>
 """
     write_svg("stats.svg", svg)
@@ -328,7 +398,7 @@ def build_heatmap(data: dict) -> None:
 
     size, gap = 28, 4.5
     sx, sy = 26, 60
-    cells = []
+    cols: dict[int, list[str]] = defaultdict(list)
     months: dict[str, int] = {}
 
     for i, (d_str, cnt) in enumerate(recent):
@@ -338,11 +408,18 @@ def build_heatmap(data: dict) -> None:
         lv = lvl(cnt)
         txt_fill = "#111111" if lv >= 3 else AMBER_LT
         num = f'<text class="mono" x="{x + size/2:.1f}" y="{y + 18:.1f}" text-anchor="middle" fill="{txt_fill}" font-size="10.5" font-weight="700">{cnt}</text>' if cnt > 0 else ""
-        cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="5" fill="{HEAT[lv]}"><title>{escape(d_str)}: {cnt}</title></rect>{num}')
+        cols[col].append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="5" fill="{HEAT[lv]}"><title>{escape(d_str)}: {cnt}</title></rect>{num}')
         if row == 0:
             m = datetime.strptime(d_str, "%Y-%m-%d").strftime("%b")
             if m not in months:
                 months[m] = int(x)
+
+    col_groups = []
+    for col in sorted(cols):
+        delay = col * 0.025
+        col_groups.append(
+            f'<g style="animation:cellIn 0.45s ease-out {delay:.3f}s both;">{"".join(cols[col])}</g>'
+        )
 
     m_labels = "\n  ".join(f'<text class="mono" x="{x}" y="46" fill="{MUTED}" font-size="10.5">{m}</text>' for m, x in months.items())
 
@@ -351,11 +428,15 @@ def build_heatmap(data: dict) -> None:
   <style>
     .mono {{ font-family: {MONO}; }}
     .sans {{ font-family: {SANS}; }}
+    @keyframes cellIn {{
+      from {{ opacity: 0; }}
+      to   {{ opacity: 1; }}
+    }}
   </style>
   <rect x="0.75" y="0.75" width="898.5" height="312.5" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
   <text class="sans" x="26" y="29" fill="{TEXT}" font-size="15.5" font-weight="800"><tspan fill="{AMBER_LT}">{total_6m}</tspan> contributions in the last 6 months</text>
   {m_labels}
-  {''.join(cells)}
+  {''.join(col_groups)}
   <text class="mono" x="26" y="296" fill="{MUTED}" font-size="10.5">contributions per day</text>
   <g transform="translate(768, 285)">
     <text class="mono" x="-34" y="10" fill="{MUTED}" font-size="10">less</text>
@@ -371,16 +452,31 @@ def build_heatmap(data: dict) -> None:
     write_svg("heatmap.svg", svg)
 
 
-def build_project_card(filename: str, name: str, desc: str, lang: str, tag: str) -> None:
+def build_project_card(filename: str, name: str, desc: str, lang: str, tag: str, delay: float) -> None:
+    pill_w = max(64, len(lang) * 7.5 + 18)
     svg = f"""
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="126" viewBox="0 0 440 126" role="img" aria-label="{escape(name)}">
-  <rect x="0.75" y="0.75" width="438.5" height="124.5" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
-  <circle cx="28" cy="34" r="5" fill="{AMBER}"/>
-  <text x="42" y="39" font-family="{MONO}" font-size="15.5" font-weight="700" fill="{TEXT}">{escape(name)}</text>
-  <text x="22" y="68" font-family="{SANS}" font-size="13" fill="{SUB}">{escape(desc)}</text>
-  <rect x="22" y="86" width="{max(64, len(lang)*7.5+18):.0f}" height="22" rx="11" fill="{CARD2}" stroke="{BORDER}"/>
-  <text x="{22 + max(64, len(lang)*7.5+18)/2:.1f}" y="101" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{AMBER_LT}">{escape(lang)}</text>
-  <text x="418" y="101" text-anchor="end" font-family="{MONO}" font-size="11" fill="{MUTED}">{escape(tag)} →</text>
+  <style>
+    @keyframes fadeUp {{
+      from {{ opacity: 0; transform: translateY(10px); }}
+      to   {{ opacity: 1; transform: translateY(0); }}
+    }}
+    @keyframes dotPulse {{
+      0%, 100% {{ opacity: 1; }}
+      50%      {{ opacity: 0.4; }}
+    }}
+    .wrap {{ animation: fadeUp 0.5s ease-out {delay:.2f}s both; }}
+    .dot  {{ animation: dotPulse 2.6s ease-in-out {delay + 0.5:.2f}s infinite; }}
+  </style>
+  <g class="wrap">
+    <rect x="0.75" y="0.75" width="438.5" height="124.5" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
+    <circle class="dot" cx="28" cy="34" r="5" fill="{AMBER}"/>
+    <text x="42" y="39" font-family="{MONO}" font-size="15.5" font-weight="700" fill="{TEXT}">{escape(name)}</text>
+    <text x="22" y="68" font-family="{SANS}" font-size="13" fill="{SUB}">{escape(desc)}</text>
+    <rect x="22" y="86" width="{pill_w:.0f}" height="22" rx="11" fill="{CARD2}" stroke="{BORDER}"/>
+    <text x="{22 + pill_w/2:.1f}" y="101" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{AMBER_LT}">{escape(lang)}</text>
+    <text x="418" y="101" text-anchor="end" font-family="{MONO}" font-size="11" fill="{MUTED}">{escape(tag)} →</text>
+  </g>
 </svg>
 """
     write_svg(filename, svg)
@@ -388,31 +484,60 @@ def build_project_card(filename: str, name: str, desc: str, lang: str, tag: str)
 
 def build_cta() -> None:
     svg = f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="110" viewBox="0 0 900 110" role="img" aria-label="Have a project in mind?">
-  <rect x="0.75" y="0.75" width="898.5" height="108.5" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
-  <text x="450" y="47" text-anchor="middle" font-family="{SANS}" font-size="21" font-weight="800" fill="{TEXT}">Have a project in mind? <tspan fill="{AMBER}">Let's build it together.</tspan></text>
-  <text x="450" y="76" text-anchor="middle" font-family="{MONO}" font-size="12.5" fill="{SUB}">Open to freelance web apps, AI automation &amp; Meta marketing setups.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="168" viewBox="0 0 900 168" role="img" aria-label="Have a project in mind?">
+  <defs>
+    <clipPath id="clipCta">
+      <rect x="0.75" y="0.75" width="898.5" height="166.5" rx="14"/>
+    </clipPath>
+    <style>
+      @keyframes waveA {{
+        from {{ transform: translateX(0); }}
+        to   {{ transform: translateX(-450px); }}
+      }}
+      @keyframes waveB {{
+        from {{ transform: translateX(-450px); }}
+        to   {{ transform: translateX(0); }}
+      }}
+      @keyframes blink {{
+        0%, 49%  {{ opacity: 1; }}
+        50%, 100% {{ opacity: 0; }}
+      }}
+      .wa {{ animation: waveA 9s linear infinite; }}
+      .wb {{ animation: waveB 13s linear infinite; }}
+      .cur {{ animation: blink 1s step-end infinite; }}
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="898.5" height="166.5" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
+
+  <g clip-path="url(#clipCta)">
+    <path class="wb" d="M 0 132 Q 112 108 225 132 T 450 132 T 675 132 T 900 132 T 1125 132 T 1350 132 L 1350 172 L 0 172 Z" fill="{AMBER}" fill-opacity="0.12"/>
+    <path class="wa" d="M 0 140 Q 112 122 225 140 T 450 140 T 675 140 T 900 140 T 1125 140 T 1350 140 L 1350 172 L 0 172 Z" fill="{AMBER}" fill-opacity="0.22"/>
+  </g>
+
+  <text x="450" y="54" text-anchor="middle" font-family="{SANS}" font-size="22" font-weight="800" fill="{TEXT}">Have a project in mind? <tspan fill="{AMBER}">Let's build it together.</tspan><tspan class="cur" fill="{AMBER_LT}">|</tspan></text>
+  <text x="450" y="84" text-anchor="middle" font-family="{MONO}" font-size="12.5" fill="{SUB}">Open to freelance web apps, AI automation &amp; Meta marketing setups.</text>
+  <text x="450" y="108" text-anchor="middle" font-family="{MONO}" font-size="11.5" fill="{MUTED}">Thanks for visiting · always learning, always building.</text>
 </svg>
 """
     write_svg("cta.svg", svg)
 
 
 def main() -> None:
-    print(f"Building V3 minimal Graphite Amber SVGs for {USERNAME}...")
+    print(f"Building V4 animated Graphite Amber SVGs for {USERNAME}...")
     data = fetch_github_data()
     build_hero()
-    build_button("btn-linkedin.svg", "LinkedIn", "in/jakaria-tanim", primary=True)
-    build_button("btn-whatsapp.svg", "WhatsApp", "+880 1640-026177")
-    build_button("btn-facebook.svg", "Facebook", "JakariaAhmodTanim")
-    build_button("btn-email.svg", "Email", "jakaria.learn@gmail")
+    build_button("btn-linkedin.svg", "LinkedIn", "in/jakaria-tanim", 0.05, primary=True)
+    build_button("btn-whatsapp.svg", "WhatsApp", "+880 1640-026177", 0.14)
+    build_button("btn-facebook.svg", "Facebook", "JakariaAhmodTanim", 0.23)
+    build_button("btn-email.svg", "Email", "jakaria.learn@gmail", 0.32)
     build_stats(data)
     build_heatmap(data)
-    build_project_card("proj-bengal.svg", "bengal-brews", "Modern TypeScript web application.", "TypeScript", "View")
-    build_project_card("proj-nexora.svg", "Nexora", "Scalable full-stack TypeScript platform.", "TypeScript", "View")
-    build_project_card("proj-hasaan.svg", "Hasaan-Bazaar", "E-commerce storefront built for speed.", "JavaScript", "View")
-    build_project_card("proj-profile.svg", "jakariatanim", "Auto-updating GitHub profile & SVG suite.", "Python", "View")
+    build_project_card("proj-bengal.svg", "bengal-brews", "Modern TypeScript web application.", "TypeScript", "View", 0.06)
+    build_project_card("proj-nexora.svg", "Nexora", "Scalable full-stack TypeScript platform.", "TypeScript", "View", 0.16)
+    build_project_card("proj-hasaan.svg", "Hasaan-Bazaar", "E-commerce storefront built for speed.", "JavaScript", "View", 0.26)
+    build_project_card("proj-profile.svg", "jakariatanim", "Auto-updating GitHub profile & SVG suite.", "Python", "View", 0.36)
     build_cta()
-    print(f"Done. V3 SVGs written to {IMG_DIR}")
+    print(f"Done. V4 SVGs written to {IMG_DIR}")
 
 
 if __name__ == "__main__":

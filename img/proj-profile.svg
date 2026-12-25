@@ -1,9 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="126" viewBox="0 0 440 126" role="img" aria-label="jakariatanim">
-  <rect x="0.75" y="0.75" width="438.5" height="124.5" rx="14" fill="#141416" stroke="#2a2a2e" stroke-width="1.3"/>
-  <circle cx="28" cy="34" r="5" fill="#f59e0b"/>
-  <text x="42" y="39" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" font-weight="700" fill="#f4f4f5">jakariatanim</text>
-  <text x="22" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" fill="#a1a1aa">Auto-updating GitHub profile &amp; SVG suite.</text>
-  <rect x="22" y="86" width="64" height="22" rx="11" fill="#1c1c1f" stroke="#2a2a2e"/>
-  <text x="54.0" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#fbbf24">Python</text>
-  <text x="418" y="101" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#71717a">View →</text>
+  <style>
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.4; }
+    }
+    .wrap { animation: fadeUp 0.5s ease-out 0.36s both; }
+    .dot  { animation: dotPulse 2.6s ease-in-out 0.86s infinite; }
+  </style>
+  <g class="wrap">
+    <rect x="0.75" y="0.75" width="438.5" height="124.5" rx="14" fill="#141416" stroke="#2a2a2e" stroke-width="1.3"/>
+    <circle class="dot" cx="28" cy="34" r="5" fill="#f59e0b"/>
+    <text x="42" y="39" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5" font-weight="700" fill="#f4f4f5">jakariatanim</text>
+    <text x="22" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" fill="#a1a1aa">Auto-updating GitHub profile &amp; SVG suite.</text>
+    <rect x="22" y="86" width="64" height="22" rx="11" fill="#1c1c1f" stroke="#2a2a2e"/>
+    <text x="54.0" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#fbbf24">Python</text>
+    <text x="418" y="101" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#71717a">View →</text>
+  </g>
 </svg>
