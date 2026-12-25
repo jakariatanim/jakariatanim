@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="44" viewBox="0 0 900 44" role="img" aria-label="Tech Stack">
+  <defs>
+    <clipPath id="hc">
+      <rect class="hmask" x="4" y="4" width="160" height="36"/>
+    </clipPath>
+    <style>
+      .hmask { animation: htype 4.6s steps(20, end) infinite; }
+      .cur   { animation: blink 0.9s step-end infinite; }
+      .line  { animation: lineGlow 3.2s ease-in-out infinite; }
+      @keyframes htype {
+        0%   { width: 0px; }
+        45%  { width: 160px; }
+        82%  { width: 160px; }
+        96%  { width: 0px; }
+        100% { width: 0px; }
+      }
+      @keyframes blink {
+        0%, 49%  { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes lineGlow {
+        0%, 100% { stroke-opacity: 0.25; }
+        50%      { stroke-opacity: 0.75; }
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#hc)">
+    <text x="4" y="29" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="800" fill="#f4f4f5">Tech Stack<tspan class="cur" fill="#f59e0b">|</tspan></text>
+  </g>
+  <line class="line" x1="4" y1="40" x2="896" y2="40" stroke="#f59e0b" stroke-width="1"/>
+</svg>

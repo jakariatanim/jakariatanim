@@ -252,19 +252,108 @@ def build_button(filename: str, label: str, sub: str, delay: float, primary: boo
 <svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" viewBox="0 0 {width} {h}" role="img" aria-label="{escape(label)}">
   <style>
     @keyframes breathe {{
-      0%, 100% {{ transform: translateY(0px); opacity: 0.92; }}
-      50%      {{ transform: translateY(-2px); opacity: 1; }}
+      0%, 100% {{ transform: translateY(0px); }}
+      50%      {{ transform: translateY(-3px); }}
     }}
-    .wrap {{ animation: breathe 3.2s ease-in-out {delay:.2f}s infinite; }}
+    @keyframes bdrPulse {{
+      0%, 100% {{ stroke-opacity: 0.45; }}
+      50%      {{ stroke-opacity: 1; }}
+    }}
+    .wrap {{ animation: breathe 3s ease-in-out {delay:.2f}s infinite; }}
+    .box  {{ animation: bdrPulse 3s ease-in-out {delay:.2f}s infinite; }}
   </style>
   <g class="wrap">
-    <rect x="0.75" y="0.75" width="{width - 1.5}" height="{h - 1.5}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.3"/>
+    <rect class="box" x="0.75" y="0.75" width="{width - 1.5}" height="{h - 1.5}" rx="10" fill="{fill}" stroke="{AMBER}" stroke-width="1.3"/>
     <text x="20" y="25" font-family="{SANS}" font-size="13.5" font-weight="700" fill="{tcol}">{escape(label)}</text>
     <text x="20" y="42" font-family="{MONO}" font-size="10.5" fill="{scol}">{escape(sub)}</text>
   </g>
 </svg>
 """
     write_svg(filename, svg)
+
+
+def build_heading(filename: str, title: str, width_px: int = 180) -> None:
+    svg = f"""
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="44" viewBox="0 0 900 44" role="img" aria-label="{escape(title)}">
+  <defs>
+    <clipPath id="hc">
+      <rect class="hmask" x="4" y="4" width="{width_px}" height="36"/>
+    </clipPath>
+    <style>
+      .hmask {{ animation: htype 4.6s steps(20, end) infinite; }}
+      .cur   {{ animation: blink 0.9s step-end infinite; }}
+      .line  {{ animation: lineGlow 3.2s ease-in-out infinite; }}
+      @keyframes htype {{
+        0%   {{ width: 0px; }}
+        45%  {{ width: {width_px}px; }}
+        82%  {{ width: {width_px}px; }}
+        96%  {{ width: 0px; }}
+        100% {{ width: 0px; }}
+      }}
+      @keyframes blink {{
+        0%, 49%  {{ opacity: 1; }}
+        50%, 100% {{ opacity: 0; }}
+      }}
+      @keyframes lineGlow {{
+        0%, 100% {{ stroke-opacity: 0.25; }}
+        50%      {{ stroke-opacity: 0.75; }}
+      }}
+    </style>
+  </defs>
+  <g clip-path="url(#hc)">
+    <text x="4" y="29" font-family="{MONO}" font-size="19" font-weight="800" fill="{TEXT}">{escape(title)}<tspan class="cur" fill="{AMBER}">|</tspan></text>
+  </g>
+  <line class="line" x1="4" y1="40" x2="896" y2="40" stroke="{AMBER}" stroke-width="1"/>
+</svg>
+"""
+    write_svg(filename, svg)
+
+
+def build_tech_stack() -> None:
+    rows = [
+        ("Full-Stack Web", ["TypeScript", "JavaScript", "React", "Next.js", "HTML/CSS", "Tailwind", "Node.js", "Python", "REST APIs"]),
+        ("DB & Payments", ["PostgreSQL", "MongoDB", "SQLite", "Prisma", "Supabase", "Firebase", "bKash", "SSLCommerz", "Stripe"]),
+        ("AI & Automation", ["Google Antigravity", "Gemini", "Claude", "ChatGPT", "Playwright", "FFmpeg", "Sheets API", "Bots"]),
+        ("Meta & Cloud", ["Meta Ads Manager", "Meta Pixel", "CAPI", "Graph API", "Cloudflare Workers", "D1", "Vercel", "Docker"]),
+    ]
+    body = []
+    idx = 0
+    for r_i, (label, items) in enumerate(rows):
+        y = 38 + r_i * 44
+        body.append(f'<text x="24" y="{y + 18}" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{AMBER_LT}">{escape(label)}</text>')
+        x = 166
+        for item in items:
+            pw = max(50, len(item) * 6.8 + 16)
+            if x + pw > 880:
+                break
+            delay = (idx * 0.16) % 3.2
+            body.append(
+                f'<g style="animation:pillWave 3.2s ease-in-out {delay:.2f}s infinite;">'
+                f'<rect x="{x:.1f}" y="{y}" width="{pw:.1f}" height="26" rx="6" fill="{CARD2}" stroke="{BORDER}"/>'
+                f'<text x="{x + pw/2:.1f}" y="{y + 17}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{TEXT}">{escape(item)}</text>'
+                f'</g>'
+            )
+            x += pw + 7
+            idx += 1
+
+    svg = f"""
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="222" viewBox="0 0 900 222" role="img" aria-label="Tech Stack">
+  <style>
+    @keyframes pillWave {{
+      0%, 100% {{ opacity: 0.72; }}
+      50%      {{ opacity: 1; }}
+    }}
+    @keyframes frameGlow {{
+      0%, 100% {{ stroke-opacity: 0.35; }}
+      50%      {{ stroke-opacity: 0.9; }}
+    }}
+    .frm {{ animation: frameGlow 4.5s ease-in-out infinite; }}
+  </style>
+  <rect class="frm" x="0.75" y="0.75" width="898.5" height="220.5" rx="14" fill="{CARD}" stroke="{AMBER}" stroke-width="1.2"/>
+  {''.join(body)}
+</svg>
+"""
+    write_svg("tech-stack.svg", svg)
 
 
 def _donut(cx: float, cy: float, r: float, items: list[tuple[str, int]], center: str, label: str) -> tuple[str, str]:
@@ -484,27 +573,37 @@ def build_heatmap(data: dict) -> None:
 def build_project_card(filename: str, name: str, desc: str, lang: str, tag: str, delay: float) -> None:
     pill_w = max(64, len(lang) * 7.5 + 18)
     svg = f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="126" viewBox="0 0 440 126" role="img" aria-label="{escape(name)}">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="128" viewBox="0 0 440 128" role="img" aria-label="{escape(name)}">
   <style>
-    @keyframes fadeUp {{
-      from {{ opacity: 0; transform: translateY(10px); }}
-      to   {{ opacity: 1; transform: translateY(0); }}
+    @keyframes cardFloat {{
+      0%, 100% {{ transform: translateY(0px); }}
+      50%      {{ transform: translateY(-3px); }}
+    }}
+    @keyframes bdrGlow {{
+      0%, 100% {{ stroke-opacity: 0.35; }}
+      50%      {{ stroke-opacity: 0.9; }}
     }}
     @keyframes dotPulse {{
       0%, 100% {{ opacity: 1; }}
-      50%      {{ opacity: 0.4; }}
+      50%      {{ opacity: 0.35; }}
     }}
-    .wrap {{ animation: fadeUp 0.5s ease-out {delay:.2f}s both; }}
-    .dot  {{ animation: dotPulse 2.6s ease-in-out {delay + 0.5:.2f}s infinite; }}
+    @keyframes arrowSlide {{
+      0%, 100% {{ transform: translateX(0px); }}
+      50%      {{ transform: translateX(4px); }}
+    }}
+    .wrap  {{ animation: cardFloat 4s ease-in-out {delay:.2f}s infinite; }}
+    .box   {{ animation: bdrGlow 3.2s ease-in-out {delay:.2f}s infinite; }}
+    .dot   {{ animation: dotPulse 2s ease-in-out {delay:.2f}s infinite; }}
+    .arrow {{ animation: arrowSlide 1.8s ease-in-out {delay:.2f}s infinite; }}
   </style>
   <g class="wrap">
-    <rect x="0.75" y="0.75" width="438.5" height="124.5" rx="14" fill="{CARD}" stroke="{BORDER}" stroke-width="1.3"/>
-    <circle class="dot" cx="28" cy="34" r="5" fill="{AMBER}"/>
-    <text x="42" y="39" font-family="{MONO}" font-size="15.5" font-weight="700" fill="{TEXT}">{escape(name)}</text>
-    <text x="22" y="68" font-family="{SANS}" font-size="13" fill="{SUB}">{escape(desc)}</text>
-    <rect x="22" y="86" width="{pill_w:.0f}" height="22" rx="11" fill="{CARD2}" stroke="{BORDER}"/>
-    <text x="{22 + pill_w/2:.1f}" y="101" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{AMBER_LT}">{escape(lang)}</text>
-    <text x="418" y="101" text-anchor="end" font-family="{MONO}" font-size="11" fill="{MUTED}">{escape(tag)} →</text>
+    <rect class="box" x="0.75" y="2" width="438.5" height="124" rx="14" fill="{CARD}" stroke="{AMBER}" stroke-width="1.2"/>
+    <circle class="dot" cx="28" cy="35" r="5" fill="{AMBER}"/>
+    <text x="42" y="40" font-family="{MONO}" font-size="15.5" font-weight="700" fill="{TEXT}">{escape(name)}</text>
+    <text x="22" y="69" font-family="{SANS}" font-size="13" fill="{SUB}">{escape(desc)}</text>
+    <rect x="22" y="87" width="{pill_w:.0f}" height="22" rx="11" fill="{CARD2}" stroke="{BORDER}"/>
+    <text x="{22 + pill_w/2:.1f}" y="102" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{AMBER_LT}">{escape(lang)}</text>
+    <text class="arrow" x="412" y="102" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="700" fill="{AMBER_LT}">{escape(tag)} →</text>
   </g>
 </svg>
 """
@@ -561,10 +660,13 @@ def main() -> None:
     build_button("btn-email.svg", "Email", "jakaria.learn@gmail", 0.32)
     build_stats(data)
     build_heatmap(data)
+    build_heading("heading-projects.svg", "Featured Projects", 240)
     build_project_card("proj-bengal.svg", "bengal-brews", "Specialty coffee & bakery site (Uttara, Dhaka).", "Next.js", "Live", 0.06)
-    build_project_card("proj-nexora.svg", "Nexora", "Official flagship store — Step into the Next Era.", "TypeScript", "Live", 0.16)
-    build_project_card("proj-hasaan.svg", "Hasaan-Bazaar", "Elegance of Sunnah — PWA e-commerce store.", "PWA · JS", "Live", 0.26)
-    build_project_card("proj-profile.svg", "jakariatanim", "Auto-updating animated GitHub profile suite.", "Python", "View", 0.36)
+    build_project_card("proj-nexora.svg", "Nexora", "Official flagship store — Step into the Next Era.", "TypeScript", "Live", 0.45)
+    build_project_card("proj-hasaan.svg", "Hasaan-Bazaar", "Elegance of Sunnah — PWA e-commerce store.", "PWA · JS", "Live", 0.85)
+    build_project_card("proj-profile.svg", "jakariatanim", "Auto-updating animated GitHub profile suite.", "Python", "View", 1.25)
+    build_heading("heading-stack.svg", "Tech Stack", 160)
+    build_tech_stack()
     build_cta()
     print(f"Done. V4 SVGs written to {IMG_DIR}")
 
