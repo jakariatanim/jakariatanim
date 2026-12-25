@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="148" viewBox="0 0 900 148" role="img" aria-label="Let's Work Together">
+  <defs>
+    <linearGradient id="ctab" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="898.5" height="146.5" rx="14" fill="#141416" stroke="url(#ctab)" stroke-width="1.4"/>
+  <circle cx="36" cy="18" r="1.5" fill="#fbbf24" opacity="0.55"/>
+  <circle cx="112" cy="34" r="1.0" fill="#a8a29e" opacity="0.55"/>
+  <circle cx="210" cy="14" r="1.2" fill="#38bdf8" opacity="0.55"/>
+  <circle cx="740" cy="18" r="1.4" fill="#f472b6" opacity="0.55"/>
+  <circle cx="822" cy="30" r="1.0" fill="#34d399" opacity="0.55"/>
+  <circle cx="868" cy="16" r="1.6" fill="#f59e0b" opacity="0.55"/>
+  <path d="M 164 26 L 166 21 L 168 26 L 173 28 L 168 30 L 166 35 L 164 30 L 159 28 Z" fill="#fbbf24" opacity="0.5"/>
+  <path d="M 790 22 L 791.5 18 L 793 22 L 797 23.5 L 793 25 L 791.5 29 L 790 25 L 786 23.5 Z" fill="#a8a29e" opacity="0.45"/>
+  <text class="sans" x="450" y="52" text-anchor="middle" fill="#fbbf24" font-size="26" font-weight="800">Have a project in mind?</text>
+  <text class="mono" x="450" y="86" text-anchor="middle" fill="#fafaf9" font-size="14">Open to freelance web apps, AI automation &amp; Meta marketing setups.</text>
+  <text class="mono" x="450" y="116" text-anchor="middle" fill="#34d399" font-size="13.5" font-weight="700">Message me on WhatsApp, LinkedIn or Email — let's build it together.</text>
+</svg>

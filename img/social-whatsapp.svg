@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="72" viewBox="0 0 214 72" role="img" aria-label="WhatsApp">
+  <rect x="0.75" y="0.75" width="212.5" height="70.5" rx="12" fill="#141416" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.4"/>
+  <rect x="16" y="18" width="36" height="36" rx="9" fill="#34d399"/>
+  <text x="34" y="41" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="900" fill="#111111">W</text>
+  <text x="64" y="33" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#34d399">WhatsApp</text>
+  <text x="64" y="51" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#a8a29e">+880 1640-026177</text>
+</svg>
