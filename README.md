@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/jakaria-tanim/" target="_blank"><img src="img/btn-linkedin.svg?v=9" width="24%" alt="LinkedIn" /></a>
-  <a href="https://wa.me/8801640026177" target="_blank"><img src="img/btn-whatsapp.svg?v=9" width="24%" alt="WhatsApp" /></a>
-  <a href="https://www.facebook.com/JakariaAhmodTanim" target="_blank"><img src="img/btn-facebook.svg?v=9" width="24%" alt="Facebook" /></a>
-  <a href="mailto:jakaria.learn@gmail.com"><img src="img/btn-email.svg?v=9" width="24%" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/jakaria-tanim/" target="_blank" rel="noopener noreferrer"><img src="img/btn-linkedin.svg?v=9" width="24%" alt="LinkedIn" /></a>
+  <a href="https://wa.me/8801640026177" target="_blank" rel="noopener noreferrer"><img src="img/btn-whatsapp.svg?v=9" width="24%" alt="WhatsApp" /></a>
+  <a href="https://www.facebook.com/JakariaAhmodTanim" target="_blank" rel="noopener noreferrer"><img src="img/btn-facebook.svg?v=9" width="24%" alt="Facebook" /></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jakaria.learn@gmail.com" target="_blank" rel="noopener noreferrer"><img src="img/btn-email.svg?v=9" width="24%" alt="Email" /></a>
 </p>
 
 <p align="center">
@@ -22,12 +22,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jakariatanim/bengal-brews"><img src="img/proj-bengal.svg?v=9" width="49%" alt="bengal-brews" /></a>
-  <a href="https://github.com/jakariatanim/Nexora"><img src="img/proj-nexora.svg?v=9" width="49%" alt="Nexora" /></a>
+  <a href="https://github.com/jakariatanim/bengal-brews" target="_blank" rel="noopener noreferrer"><img src="img/proj-bengal.svg?v=9" width="49%" alt="bengal-brews" /></a>
+  <a href="https://github.com/jakariatanim/Nexora" target="_blank" rel="noopener noreferrer"><img src="img/proj-nexora.svg?v=9" width="49%" alt="Nexora" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/jakariatanim/Hasaan-Bazaar"><img src="img/proj-hasaan.svg?v=9" width="49%" alt="Hasaan-Bazaar" /></a>
-  <a href="https://github.com/jakariatanim/jakariatanim"><img src="img/proj-profile.svg?v=9" width="49%" alt="jakariatanim" /></a>
+  <a href="https://github.com/jakariatanim/Hasaan-Bazaar" target="_blank" rel="noopener noreferrer"><img src="img/proj-hasaan.svg?v=9" width="49%" alt="Hasaan-Bazaar" /></a>
+  <a href="https://github.com/jakariatanim/jakariatanim" target="_blank" rel="noopener noreferrer"><img src="img/proj-profile.svg?v=9" width="49%" alt="jakariatanim" /></a>
 </p>
 
 <p align="center">
