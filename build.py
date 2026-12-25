@@ -151,10 +151,17 @@ def build_hero() -> None:
       .sans {{ font-family: {SANS}; }}
       @keyframes typeLoop {{
         0%   {{ width: 0px; }}
-        50%  {{ width: 520px; }}
-        85%  {{ width: 520px; }}
+        50%  {{ width: 495px; }}
+        86%  {{ width: 495px; }}
         96%  {{ width: 0px; }}
         100% {{ width: 0px; }}
+      }}
+      @keyframes curMove {{
+        0%   {{ transform: translateX(0px); }}
+        50%  {{ transform: translateX(476px); }}
+        86%  {{ transform: translateX(476px); }}
+        96%  {{ transform: translateX(0px); }}
+        100% {{ transform: translateX(0px); }}
       }}
       @keyframes floatY {{
         0%, 100% {{ transform: translateY(0px); }}
@@ -208,11 +215,10 @@ def build_hero() -> None:
     </g>
     <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
 
-    <!-- Continuous looping typewriter subtitle -->
+    <!-- Continuous looping typewriter subtitle with cursor glued to text -->
     <g clip-path="url(#typeClip)">
-      <text class="sans" x="0" y="72" fill="{SUB}" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.</text>
+      <text class="sans" x="0" y="72" fill="{SUB}" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.<tspan class="cur" fill="{AMBER}">|</tspan></text>
     </g>
-    <text class="sans" x="524" y="72" fill="{AMBER}" font-size="16"><tspan class="cur">|</tspan></text>
 
     <!-- Minimal pills with gentle staggered breathing -->
     <g transform="translate(0, 96)">
@@ -326,10 +332,10 @@ def build_tech_stack() -> None:
             pw = max(50, len(item) * 6.8 + 16)
             if x + pw > 880:
                 break
-            delay = (idx * 0.16) % 3.2
+            delay = (idx * 0.14) % 2.8
             body.append(
-                f'<g style="animation:pillWave 3.2s ease-in-out {delay:.2f}s infinite;">'
-                f'<rect x="{x:.1f}" y="{y}" width="{pw:.1f}" height="26" rx="6" fill="{CARD2}" stroke="{BORDER}"/>'
+                f'<g style="animation:pillWave 2.8s ease-in-out {delay:.2f}s infinite;">'
+                f'<rect x="{x:.1f}" y="{y}" width="{pw:.1f}" height="26" rx="6" fill="{CARD2}" stroke="{AMBER}" stroke-width="1" stroke-opacity="0.35"/>'
                 f'<text x="{x + pw/2:.1f}" y="{y + 17}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{TEXT}">{escape(item)}</text>'
                 f'</g>'
             )
@@ -340,14 +346,14 @@ def build_tech_stack() -> None:
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="222" viewBox="0 0 900 222" role="img" aria-label="Tech Stack">
   <style>
     @keyframes pillWave {{
-      0%, 100% {{ opacity: 0.72; }}
-      50%      {{ opacity: 1; }}
+      0%, 100% {{ opacity: 0.65; transform: translateY(0px); }}
+      50%      {{ opacity: 1; transform: translateY(-2.5px); }}
     }}
     @keyframes frameGlow {{
       0%, 100% {{ stroke-opacity: 0.35; }}
-      50%      {{ stroke-opacity: 0.9; }}
+      50%      {{ stroke-opacity: 1; }}
     }}
-    .frm {{ animation: frameGlow 4.5s ease-in-out infinite; }}
+    .frm {{ animation: frameGlow 3.2s ease-in-out infinite; }}
   </style>
   <rect class="frm" x="0.75" y="0.75" width="898.5" height="220.5" rx="14" fill="{CARD}" stroke="{AMBER}" stroke-width="1.2"/>
   {''.join(body)}
@@ -573,37 +579,55 @@ def build_heatmap(data: dict) -> None:
 def build_project_card(filename: str, name: str, desc: str, lang: str, tag: str, delay: float) -> None:
     pill_w = max(64, len(lang) * 7.5 + 18)
     svg = f"""
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="128" viewBox="0 0 440 128" role="img" aria-label="{escape(name)}">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="132" viewBox="0 0 440 132" role="img" aria-label="{escape(name)}">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="4" width="438.5" height="124" rx="14"/>
+    </clipPath>
+    <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{AMBER}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{AMBER_LT}" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="{AMBER}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
   <style>
     @keyframes cardFloat {{
       0%, 100% {{ transform: translateY(0px); }}
-      50%      {{ transform: translateY(-3px); }}
+      50%      {{ transform: translateY(-4px); }}
     }}
     @keyframes bdrGlow {{
-      0%, 100% {{ stroke-opacity: 0.35; }}
-      50%      {{ stroke-opacity: 0.9; }}
+      0%, 100% {{ stroke-opacity: 0.32; }}
+      50%      {{ stroke-opacity: 1; }}
     }}
     @keyframes dotPulse {{
-      0%, 100% {{ opacity: 1; }}
-      50%      {{ opacity: 0.35; }}
+      0%, 100% {{ opacity: 1; transform: scale(1); }}
+      50%      {{ opacity: 0.35; transform: scale(0.75); }}
     }}
     @keyframes arrowSlide {{
       0%, 100% {{ transform: translateX(0px); }}
-      50%      {{ transform: translateX(4px); }}
+      50%      {{ transform: translateX(5px); }}
     }}
-    .wrap  {{ animation: cardFloat 4s ease-in-out {delay:.2f}s infinite; }}
-    .box   {{ animation: bdrGlow 3.2s ease-in-out {delay:.2f}s infinite; }}
-    .dot   {{ animation: dotPulse 2s ease-in-out {delay:.2f}s infinite; }}
-    .arrow {{ animation: arrowSlide 1.8s ease-in-out {delay:.2f}s infinite; }}
+    @keyframes sweepX {{
+      0%   {{ transform: translateX(-180px); }}
+      100% {{ transform: translateX(520px); }}
+    }}
+    .wrap  {{ animation: cardFloat 3.4s ease-in-out {delay:.2f}s infinite; }}
+    .box   {{ animation: bdrGlow 2.8s ease-in-out {delay:.2f}s infinite; }}
+    .dot   {{ animation: dotPulse 1.8s ease-in-out {delay:.2f}s infinite; transform-origin: 28px 37px; }}
+    .arrow {{ animation: arrowSlide 1.4s ease-in-out {delay:.2f}s infinite; }}
+    .sweep {{ animation: sweepX 4.2s ease-in-out {delay:.2f}s infinite; }}
   </style>
   <g class="wrap">
-    <rect class="box" x="0.75" y="2" width="438.5" height="124" rx="14" fill="{CARD}" stroke="{AMBER}" stroke-width="1.2"/>
-    <circle class="dot" cx="28" cy="35" r="5" fill="{AMBER}"/>
-    <text x="42" y="40" font-family="{MONO}" font-size="15.5" font-weight="700" fill="{TEXT}">{escape(name)}</text>
-    <text x="22" y="69" font-family="{SANS}" font-size="13" fill="{SUB}">{escape(desc)}</text>
-    <rect x="22" y="87" width="{pill_w:.0f}" height="22" rx="11" fill="{CARD2}" stroke="{BORDER}"/>
-    <text x="{22 + pill_w/2:.1f}" y="102" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{AMBER_LT}">{escape(lang)}</text>
-    <text class="arrow" x="412" y="102" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="700" fill="{AMBER_LT}">{escape(tag)} →</text>
+    <rect class="box" x="0.75" y="4" width="438.5" height="124" rx="14" fill="{CARD}" stroke="{AMBER}" stroke-width="1.3"/>
+    <g clip-path="url(#cardClip)">
+      <rect class="sweep" x="0" y="4" width="140" height="124" fill="url(#sweep)"/>
+    </g>
+    <circle class="dot" cx="28" cy="37" r="5" fill="{AMBER}"/>
+    <text x="42" y="42" font-family="{MONO}" font-size="15.5" font-weight="700" fill="{TEXT}">{escape(name)}</text>
+    <text x="22" y="71" font-family="{SANS}" font-size="13" fill="{SUB}">{escape(desc)}</text>
+    <rect x="22" y="89" width="{pill_w:.0f}" height="22" rx="11" fill="{CARD2}" stroke="{AMBER}" stroke-opacity="0.4"/>
+    <text x="{22 + pill_w/2:.1f}" y="104" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{AMBER_LT}">{escape(lang)}</text>
+    <text class="arrow" x="412" y="104" text-anchor="end" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{AMBER_LT}">{escape(tag)} →</text>
   </g>
 </svg>
 """

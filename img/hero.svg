@@ -16,10 +16,17 @@
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; }
       @keyframes typeLoop {
         0%   { width: 0px; }
-        50%  { width: 520px; }
-        85%  { width: 520px; }
+        50%  { width: 495px; }
+        86%  { width: 495px; }
         96%  { width: 0px; }
         100% { width: 0px; }
+      }
+      @keyframes curMove {
+        0%   { transform: translateX(0px); }
+        50%  { transform: translateX(476px); }
+        86%  { transform: translateX(476px); }
+        96%  { transform: translateX(0px); }
+        100% { transform: translateX(0px); }
       }
       @keyframes floatY {
         0%, 100% { transform: translateY(0px); }
@@ -73,11 +80,10 @@
     </g>
     <text class="sans" x="215" y="34" text-anchor="middle" fill="#111111" font-size="38" font-weight="900" letter-spacing="-0.8" transform="rotate(-1 215 21)">Jakaria Tanim</text>
 
-    <!-- Continuous looping typewriter subtitle -->
+    <!-- Continuous looping typewriter subtitle with cursor glued to text -->
     <g clip-path="url(#typeClip)">
-      <text class="sans" x="0" y="72" fill="#a1a1aa" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.</text>
+      <text class="sans" x="0" y="72" fill="#a1a1aa" font-size="16">Building web apps, AI workflows &amp; automated marketing systems.<tspan class="cur" fill="#f59e0b">|</tspan></text>
     </g>
-    <text class="sans" x="524" y="72" fill="#f59e0b" font-size="16"><tspan class="cur">|</tspan></text>
 
     <!-- Minimal pills with gentle staggered breathing -->
     <g transform="translate(0, 96)">

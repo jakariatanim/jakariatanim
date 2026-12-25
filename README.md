@@ -1,37 +1,37 @@
 <p align="center">
-  <img src="img/hero.svg?v=8" width="100%" alt="I'm Jakaria Tanim — Full-Stack Web Developer" />
+  <img src="img/hero.svg?v=9" width="100%" alt="I'm Jakaria Tanim — Full-Stack Web Developer" />
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/jakaria-tanim/" target="_blank"><img src="img/btn-linkedin.svg?v=8" width="24%" alt="LinkedIn" /></a>
-  <a href="https://wa.me/8801640026177" target="_blank"><img src="img/btn-whatsapp.svg?v=8" width="24%" alt="WhatsApp" /></a>
-  <a href="https://www.facebook.com/JakariaAhmodTanim" target="_blank"><img src="img/btn-facebook.svg?v=8" width="24%" alt="Facebook" /></a>
-  <a href="mailto:jakaria.learn@gmail.com"><img src="img/btn-email.svg?v=8" width="24%" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/jakaria-tanim/" target="_blank"><img src="img/btn-linkedin.svg?v=9" width="24%" alt="LinkedIn" /></a>
+  <a href="https://wa.me/8801640026177" target="_blank"><img src="img/btn-whatsapp.svg?v=9" width="24%" alt="WhatsApp" /></a>
+  <a href="https://www.facebook.com/JakariaAhmodTanim" target="_blank"><img src="img/btn-facebook.svg?v=9" width="24%" alt="Facebook" /></a>
+  <a href="mailto:jakaria.learn@gmail.com"><img src="img/btn-email.svg?v=9" width="24%" alt="Email" /></a>
 </p>
 
 <p align="center">
-  <img src="img/stats.svg?v=8" width="100%" alt="On GitHub Stats" />
+  <img src="img/stats.svg?v=9" width="100%" alt="On GitHub Stats" />
 </p>
 
 <p align="center">
-  <img src="img/heatmap.svg?v=8" width="100%" alt="6-Month Contribution Heatmap" />
+  <img src="img/heatmap.svg?v=9" width="100%" alt="6-Month Contribution Heatmap" />
 </p>
 
 <p align="center">
-  <img src="img/heading-projects.svg?v=8" width="100%" alt="Featured Projects" />
+  <img src="img/heading-projects.svg?v=9" width="100%" alt="Featured Projects" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/jakariatanim/bengal-brews"><img src="img/proj-bengal.svg?v=8" width="49%" alt="bengal-brews" /></a>
-  <a href="https://github.com/jakariatanim/Nexora"><img src="img/proj-nexora.svg?v=8" width="49%" alt="Nexora" /></a>
+  <a href="https://github.com/jakariatanim/bengal-brews"><img src="img/proj-bengal.svg?v=9" width="49%" alt="bengal-brews" /></a>
+  <a href="https://github.com/jakariatanim/Nexora"><img src="img/proj-nexora.svg?v=9" width="49%" alt="Nexora" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/jakariatanim/Hasaan-Bazaar"><img src="img/proj-hasaan.svg?v=8" width="49%" alt="Hasaan-Bazaar" /></a>
-  <a href="https://github.com/jakariatanim/jakariatanim"><img src="img/proj-profile.svg?v=8" width="49%" alt="jakariatanim" /></a>
+  <a href="https://github.com/jakariatanim/Hasaan-Bazaar"><img src="img/proj-hasaan.svg?v=9" width="49%" alt="Hasaan-Bazaar" /></a>
+  <a href="https://github.com/jakariatanim/jakariatanim"><img src="img/proj-profile.svg?v=9" width="49%" alt="jakariatanim" /></a>
 </p>
 
 <p align="center">
-  <img src="img/heading-stack.svg?v=8" width="100%" alt="Tech Stack" />
+  <img src="img/heading-stack.svg?v=9" width="100%" alt="Tech Stack" />
 </p>
 
 <p align="center">
@@ -39,11 +39,11 @@
 </p>
 
 <p align="center">
-  <img src="img/tech-stack.svg?v=8" width="100%" alt="Tech Stack Breakdown" />
+  <img src="img/tech-stack.svg?v=9" width="100%" alt="Tech Stack Breakdown" />
 </p>
 
 <p align="center">
-  <img src="img/cta.svg?v=8" width="100%" alt="Have a project in mind?" />
+  <img src="img/cta.svg?v=9" width="100%" alt="Have a project in mind?" />
 </p>
 
 <p align="center">
