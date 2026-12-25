@@ -22,12 +22,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/jakariatanim/bengal-brews" target="_blank" rel="noopener noreferrer"><img src="img/proj-bengal.svg?v=10" width="49%" alt="bengal-brews" /></a>
-  <a href="https://github.com/jakariatanim/Nexora" target="_blank" rel="noopener noreferrer"><img src="img/proj-nexora.svg?v=10" width="49%" alt="Nexora" /></a>
+  <a href="https://github.com/jakariatanim/bengal-brews" target="_blank" rel="noopener noreferrer"><img src="img/proj-bengal.svg?v=11" width="49%" alt="bengal-brews" /></a>
+  <a href="https://github.com/jakariatanim/Nexora" target="_blank" rel="noopener noreferrer"><img src="img/proj-nexora.svg?v=11" width="49%" alt="Nexora" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/jakariatanim/Hasaan-Bazaar" target="_blank" rel="noopener noreferrer"><img src="img/proj-hasaan.svg?v=10" width="49%" alt="Hasaan-Bazaar" /></a>
-  <a href="https://github.com/jakariatanim/jakariatanim" target="_blank" rel="noopener noreferrer"><img src="img/proj-profile.svg?v=10" width="49%" alt="jakariatanim" /></a>
+  <a href="https://github.com/jakariatanim/Hasaan-Bazaar" target="_blank" rel="noopener noreferrer"><img src="img/proj-hasaan.svg?v=11" width="49%" alt="Hasaan-Bazaar" /></a>
+  <a href="https://github.com/jakariatanim/creative-portfolio" target="_blank" rel="noopener noreferrer"><img src="img/proj-portfolio.svg?v=11" width="49%" alt="creative-portfolio" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/jakariatanim/hasaan-fb-automation" target="_blank" rel="noopener noreferrer"><img src="img/proj-automation.svg?v=11" width="49%" alt="hasaan-fb-automation" /></a>
+  <a href="https://github.com/jakariatanim/jakariatanim" target="_blank" rel="noopener noreferrer"><img src="img/proj-profile.svg?v=11" width="49%" alt="jakariatanim" /></a>
 </p>
 
 <p align="center">

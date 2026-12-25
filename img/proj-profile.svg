@@ -30,11 +30,11 @@
       0%   { transform: translateX(-180px); }
       100% { transform: translateX(520px); }
     }
-    .wrap  { animation: cardFloat 3.4s ease-in-out 1.25s infinite; }
-    .box   { animation: bdrGlow 2.8s ease-in-out 1.25s infinite; }
-    .dot   { animation: dotPulse 1.8s ease-in-out 1.25s infinite; transform-origin: 28px 37px; }
-    .arrow { animation: arrowSlide 1.4s ease-in-out 1.25s infinite; }
-    .sweep { animation: sweepX 4.2s ease-in-out 1.25s infinite; }
+    .wrap  { animation: cardFloat 3.4s ease-in-out 1.55s infinite; }
+    .box   { animation: bdrGlow 2.8s ease-in-out 1.55s infinite; }
+    .dot   { animation: dotPulse 1.8s ease-in-out 1.55s infinite; transform-origin: 28px 37px; }
+    .arrow { animation: arrowSlide 1.4s ease-in-out 1.55s infinite; }
+    .sweep { animation: sweepX 4.2s ease-in-out 1.55s infinite; }
   </style>
   <g class="wrap">
     <rect class="box" x="0.75" y="4" width="438.5" height="124" rx="14" fill="#141416" stroke="#f59e0b" stroke-width="1.3"/>
