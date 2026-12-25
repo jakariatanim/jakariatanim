@@ -45,6 +45,6 @@
     <text x="22" y="71" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" fill="#a1a1aa">Personal creative portfolio (Next.js &amp; Drizzle).</text>
     <rect x="22" y="89" width="93" height="22" rx="11" fill="#1c1c1f" stroke="#f59e0b" stroke-opacity="0.4"/>
     <text x="68.5" y="104" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#fbbf24">TypeScript</text>
-    <text class="arrow" x="412" y="104" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fbbf24">View →</text>
+    <text class="arrow" x="412" y="104" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fbbf24">Repo →</text>
   </g>
 </svg>
