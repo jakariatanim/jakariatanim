@@ -27,7 +27,7 @@
   <a href="https://hasaanbazaar.netlify.app/" target="_blank" rel="noopener noreferrer"><img src="img/proj-hasaan.svg?v=12" width="32%" alt="Hasaan-Bazaar live site" /></a>
 </p>
 <p align="center">
-  <a href="https://github.com/jakariatanim/jakaria-copper-edition" target="_blank" rel="noopener noreferrer"><img src="img/proj-portfolio.svg?v=13" width="49%" alt="jakaria-copper-edition" /></a>
+  <a href="https://jakariatanim.pages.dev" target="_blank" rel="noopener noreferrer"><img src="img/proj-portfolio.svg?v=14" width="49%" alt="jakaria-copper-edition" /></a>
   <a href="https://github.com/jakariatanim/hasaan-fb-automation" target="_blank" rel="noopener noreferrer"><img src="img/proj-automation.svg?v=13" width="49%" alt="hasaan-fb-automation" /></a>
 </p>
 
