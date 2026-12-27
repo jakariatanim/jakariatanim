@@ -687,7 +687,7 @@ def main() -> None:
     build_project_card("proj-bengal.svg", "bengal-brews", "Specialty coffee & bakery site (Uttara, Dhaka).", "Next.js", "Live Site", 0.06)
     build_project_card("proj-nexora.svg", "Nexora", "Official flagship store — Step into the Next Era.", "TypeScript", "Live Site", 0.35)
     build_project_card("proj-hasaan.svg", "Hasaan-Bazaar", "Elegance of Sunnah — PWA e-commerce store.", "PWA · JS", "Live Site", 0.65)
-    build_project_card("proj-portfolio.svg", "creative-portfolio", "Personal creative portfolio (Next.js & Drizzle).", "TypeScript", "Repo", 0.95)
+    build_project_card("proj-portfolio.svg", "jakaria-copper-edition", "Personal portfolio (Copper Edition).", "TypeScript", "Repo", 0.95)
     build_project_card("proj-automation.svg", "hasaan-fb-automation", "Python automation & Drive sync for Meta ads.", "Python", "Repo", 1.25)
     build_heading("heading-stack.svg", "Tech Stack", 160)
     build_tech_stack()
